@@ -528,6 +528,17 @@ export function CasePage({
           ))}
         </div>
 
+        {item.constraints?.length > 0 && (
+          <section className="detail-constraints" aria-labelledby="constraints-title">
+            <h2 id="constraints-title">고려해야 했던 제약</h2>
+            <ul>
+              {item.constraints.map((constraint) => (
+                <li key={constraint}>{constraint}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {item.sections.map((section) => (
           <CaseSection key={section.id} section={section} islandScripts={islandScripts} />
         ))}

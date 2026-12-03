@@ -550,6 +550,27 @@ button { cursor: pointer; }
 .article-lead, .detail-section > p { line-height: 1.85; color: #262626; }
 .article-lead p + p, .detail-section p + p { margin-top: 14px; }
 
+.detail-constraints {
+  margin-top: 28px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.detail-constraints h2 {
+  color: var(--subtle);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  margin-bottom: 10px;
+}
+.detail-constraints ul {
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.65;
+}
+
 .detail-section { margin-top: 44px; scroll-margin-top: 48px; }
 .detail-section h2 {
   margin-bottom: 12px;
