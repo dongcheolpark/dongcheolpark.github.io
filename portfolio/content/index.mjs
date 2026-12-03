@@ -4,12 +4,12 @@ import { authCase } from './cases/auth.mjs';
 import { feedbackCase } from './cases/feedback.mjs';
 import { frontendCase } from './cases/frontend.mjs';
 import { operationsCase } from './cases/operations.mjs';
+import { sonnetCase } from './cases/sonnet.mjs';
 import { profile } from './profile.mjs';
 
 export { profile };
 
-// 풀스택·제품 엔지니어 균형이 첫 화면 2x2 그리드에서 바로 드러나는 순서
-export const cases = [authCase, operationsCase, feedbackCase, frontendCase];
+export const cases = [operationsCase, authCase, feedbackCase, frontendCase, sonnetCase];
 
 function parseFrontmatter(source) {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);

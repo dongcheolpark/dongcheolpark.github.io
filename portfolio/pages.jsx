@@ -282,7 +282,9 @@ export function HomePage({ profile, cases, posts, stylesheet, loaderScript, isla
                   </span>
                   <span className="index-sub">{item.result}</span>
                 </div>
-                <span className="index-meta">{item.period}</span>
+                <span className="index-meta">
+                  {item.kind === 'side' ? `사이드 · ${item.period}` : item.period}
+                </span>
               </a>
             ))}
           </div>
@@ -509,6 +511,18 @@ export function CasePage({
             <span aria-hidden="true">·</span>
             <span>{item.tags.join(', ')}</span>
           </div>
+          {item.repo && (
+            <div className="detail-repo-row">
+              <a
+                className="section-link"
+                href={item.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub · {item.repoLabel ?? '저장소'} <Arrow />
+              </a>
+            </div>
+          )}
         </header>
 
         {item.metrics?.length > 0 && (

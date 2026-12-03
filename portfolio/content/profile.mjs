@@ -4,9 +4,9 @@ export const profile = {
   role: '소프트웨어 엔지니어',
   title: '박동철 | 소프트웨어 엔지니어',
   description:
-    'React와 Ruby on Rails로 에듀테크 서비스를 개발·운영한 박동철의 포트폴리오. 인증 통합, 상태 모델링, 조회 성능·저장 비용, 개발 환경 개선 사례를 소개합니다.',
+    'React와 Ruby on Rails로 에듀테크 서비스를 개발·운영한 소프트웨어 엔지니어 박동철의 포트폴리오입니다. 조회 성능·저장 비용, 인증 통합, 상태 모델링, 개발 환경 개선 사례를 소개합니다.',
   intro:
-    'React와 Ruby on Rails로 에듀테크 서비스를 개발·운영했습니다. 인증, 상태 관리, 조회 성능과 운영 비용을 개선하며 내린 판단을 정리했습니다.',
+    'React와 Ruby on Rails로 에듀테크 서비스를 개발·운영했습니다. 사용자의 문제에서 출발해 웹앱·서버·인프라 경계를 넘어 단순하고 일관된 구조로 해결한 판단을 정리했습니다.',
   links: {
     email: 'mailto:dongcheolpark02@gmail.com',
     github: 'https://github.com/dongcheolpark',
@@ -31,22 +31,22 @@ export const profile = {
     },
     {
       title: '병목이 있는 곳으로 들어갑니다',
-      description: '빌드 환경, DB 쿼리, 저장 비용까지 제품에 영향을 주는 병목을 측정하고 개선합니다.',
+      description: '빌드 환경, DB 쿼리, 저장 비용, 분산 인프라까지 제품에 영향을 주는 병목을 측정하고 개선합니다.',
       relatedPost: 'good_code',
     },
   ],
   stack: [
     {
-      group: '프론트엔드',
-      items: ['TypeScript', 'React', 'Redux', 'TanStack Query'],
-    },
-    {
       group: '백엔드 · 데이터',
-      items: ['Ruby', 'Ruby on Rails', 'MySQL', 'AWS S3'],
+      items: ['Ruby on Rails', 'TypeScript', 'Prisma', 'MySQL', 'PostgreSQL', 'RabbitMQ'],
     },
     {
-      group: '빌드 · 테스트 · CI',
-      items: ['Vite', 'Webpack', 'Vitest', 'Jest', 'RSpec', 'GitHub Actions'],
+      group: '프론트엔드',
+      items: ['React', 'Remix', 'Redux', 'TanStack Query'],
+    },
+    {
+      group: '인프라 · 빌드 · 테스트',
+      items: ['Kubernetes', 'Docker', 'AWS S3', 'MinIO', 'Vite', 'Vitest', 'RSpec', 'GitHub Actions'],
     },
   ],
 };

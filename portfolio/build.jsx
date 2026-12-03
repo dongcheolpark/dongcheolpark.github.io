@@ -119,7 +119,14 @@ for (let index = 0; index < cases.length; index += 1) {
 }
 
 // 4. 성능 예산 검증
-const vanillaIslands = ['craft-motion', 'auth-lab', 'operations-lab', 'frontend-lab'];
+const vanillaIslands = [
+  'craft-motion',
+  'auth-lab',
+  'operations-lab',
+  'frontend-lab',
+  'sonnet-lab',
+  'sonnet-wireframe',
+];
 for (const name of vanillaIslands) {
   const size = islandSizes[name] ?? 0;
   if (size > BUDGETS_GZIP_BYTES.vanillaIsland) {
