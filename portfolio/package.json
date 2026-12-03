@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun build.jsx"
+    "dev": "bun ../scripts/dev.mjs --portfolio-only",
+    "build": "bun build.jsx",
+    "test": "bun test tests"
   },
   "dependencies": {
     "react": "19.3.1",

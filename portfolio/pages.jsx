@@ -1,14 +1,157 @@
-import { cases } from './cases.mjs';
-
-const origin = 'https://dongcheolpark.github.io';
-const github = 'https://github.com/dongcheolpark';
-const email = 'mailto:dongcheolpark02@gmail.com';
+const speculationRules = JSON.stringify({
+  prefetch: [
+    {
+      where: {
+        and: [{ href_matches: '/*' }, { not: { href_matches: '/portfolio-assets/*' } }],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+});
 
 function Arrow({ children = '↗' }) {
   return <span aria-hidden="true">{children}</span>;
 }
 
-function Layout({ title, description, path, children }) {
+function DockIcon({ name }) {
+  const props = {
+    width: 18,
+    height: 18,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.75,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': 'true',
+  };
+  switch (name) {
+    case 'home':
+      return (
+        <svg {...props}>
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
+        </svg>
+      );
+    case 'work':
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 10h18" />
+          <path d="M9 10v10" />
+        </svg>
+      );
+    case 'blog':
+      return (
+        <svg {...props}>
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      );
+    case 'github':
+      return (
+        <svg {...props}>
+          <path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+        </svg>
+      );
+    case 'email':
+      return (
+        <svg {...props}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+      );
+    case 'linkedin':
+      return (
+        <svg {...props}>
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect x="2" y="9" width="4" height="12" />
+          <circle cx="4" cy="4" r="2" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+function FloatingDock({ profile, path, craftScript }) {
+  const isHome = path === '/';
+  const isWork = path.startsWith('/work/');
+
+  return (
+    <nav
+      className="dock-wrap"
+      aria-label="빠른 탐색"
+      data-island="craft-motion"
+      data-island-src={craftScript}
+      data-island-state="idle"
+    >
+      <div className="dock" data-spring-dock="">
+        <a
+          className="dock-item"
+          href="/"
+          aria-label="홈"
+          aria-current={isHome ? 'page' : undefined}
+          data-tooltip="홈"
+        >
+          <DockIcon name="home" />
+        </a>
+        <a
+          className="dock-item"
+          href="/#work"
+          aria-label="프로젝트"
+          aria-current={isWork ? 'page' : undefined}
+          data-tooltip="프로젝트"
+        >
+          <DockIcon name="work" />
+        </a>
+        <a className="dock-item" href="/blog/" aria-label="블로그" data-tooltip="블로그">
+          <DockIcon name="blog" />
+        </a>
+        <span className="dock-sep" aria-hidden="true" />
+        <a
+          className="dock-item"
+          href={profile.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          data-tooltip="GitHub"
+        >
+          <DockIcon name="github" />
+        </a>
+        <a
+          className="dock-item"
+          href={profile.links.email}
+          aria-label="이메일"
+          data-tooltip="이메일"
+        >
+          <DockIcon name="email" />
+        </a>
+        <a
+          className="dock-item"
+          href={profile.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          data-tooltip="LinkedIn"
+        >
+          <DockIcon name="linkedin" />
+        </a>
+      </div>
+    </nav>
+  );
+}
+
+function Layout({
+  profile,
+  title,
+  description,
+  path,
+  stylesheet,
+  loaderScript = null,
+  craftScript = null,
+  children,
+}) {
   return (
     <html lang="ko">
       <head>
@@ -17,151 +160,303 @@ function Layout({ title, description, path, children }) {
         <meta name="description" content={description} />
         <meta name="theme-color" content="#ffffff" />
         <title>{title}</title>
-        <link rel="canonical" href={origin + path} />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-        <link rel="stylesheet" href="/portfolio-assets/site.css" />
+        <link rel="canonical" href={profile.origin + path} />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
+        />
+        <link rel="stylesheet" href={stylesheet} />
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{ __html: speculationRules }}
+        />
       </head>
       <body>
-        <a className="skip" href="#main">본문으로 건너뛰기</a>
-        <header className="site-header">
-          <div className="wrap header-inner">
-            <a className="brand" href="/">Portfolio</a>
-            <nav aria-label="주 메뉴">
-              <a href="/#work">프로젝트</a>
-              <a href="/blog/">블로그</a>
-              <a href={github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>
-            </nav>
-          </div>
-        </header>
+        <a className="skip" href="#main">
+          본문으로 건너뛰기
+        </a>
+        <div className="page-fade-top" aria-hidden="true" />
         <main id="main">{children}</main>
         <footer className="wrap footer">
-          <a className="brand" href="/">박동철</a>
+          <span>{profile.name}</span>
           <div>
-            <a href={email}>이메일 <Arrow /></a>
-            <a href={github}>GitHub <Arrow /></a>
+            <a href={profile.links.email}>이메일</a>
+            <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="/blog/">블로그</a>
           </div>
         </footer>
+        {craftScript && <FloatingDock profile={profile} path={path} craftScript={craftScript} />}
+        {loaderScript && <script type="module" src={loaderScript} />}
       </body>
     </html>
   );
 }
 
-function Tags({ items }) {
-  return (
-    <ul className="tags" aria-label="사용 기술">
-      {items.map((tag) => <li key={tag}>{tag}</li>)}
-    </ul>
-  );
-}
+function TickToc({ items }) {
+  if (!items || items.length === 0) return null;
+  const subTickCount = 3;
 
-function ProjectCard({ item }) {
   return (
-    <article className="card">
-      <div className="card-meta"><span>{item.category}</span><span>{item.period}</span></div>
-      <h3><a href={'/work/' + item.id + '/'}>{item.title}</a></h3>
-      <p>{item.summary}</p>
-      <div className="card-result">{item.result}</div>
-      <div className="card-bottom">
-        <Tags items={item.tags} />
-        <span className="card-arrow" aria-hidden="true">↗</span>
+    <nav className="tick-toc" aria-label="페이지 목차" data-tick-toc="">
+      <div className="tick-toc-list">
+        {items.map((item, idx) => (
+          <div key={item.id} className="tick-toc-group">
+            <a
+              className="tick-toc-item"
+              href={`#${item.id}`}
+              data-toc-target={item.id}
+              aria-current={idx === 0 ? 'true' : undefined}
+            >
+              <span className="tick-toc-label">{item.label}</span>
+              <span className="tick-toc-line is-major" data-toc-line="" aria-hidden="true" />
+            </a>
+            {idx < items.length - 1 &&
+              Array.from({ length: subTickCount }, (_, subIdx) => (
+                <span
+                  key={subIdx}
+                  className="tick-toc-sub"
+                  aria-hidden="true"
+                >
+                  <span className="tick-toc-line" data-toc-line="" />
+                </span>
+              ))}
+          </div>
+        ))}
       </div>
-    </article>
+    </nav>
   );
 }
 
-export function HomePage() {
+export function HomePage({ profile, cases, posts, stylesheet, loaderScript, islandScripts }) {
+  const postsBySlug = new Map(posts.map((post) => [post.slug, post]));
+  const craftScript = islandScripts?.['craft-motion'] ?? null;
+  const tocItems = [
+    { id: 'intro', label: '소개' },
+    { id: 'work', label: '프로젝트' },
+    { id: 'writing', label: '글' },
+    { id: 'approach', label: '일하는 방식' },
+    { id: 'stack', label: '기술 스택' },
+  ];
+
   return (
     <Layout
-      title="박동철 | 소프트웨어 엔지니어"
-      description="소프트웨어 엔지니어 박동철의 포트폴리오. 인증 통합, 상태 모델링, 개발 환경과 서비스 운영 개선 사례를 소개합니다."
+      profile={profile}
+      title={profile.title}
+      description={profile.description}
       path="/"
+      stylesheet={stylesheet}
+      loaderScript={craftScript ? loaderScript : null}
+      craftScript={craftScript}
     >
-      <section className="wrap hero" aria-labelledby="profile-title">
-        <p className="eyebrow">소프트웨어 엔지니어</p>
-        <h1 id="profile-title">박동철</h1>
-        <p className="intro">
-          React와 Ruby on Rails로 에듀테크 서비스를 개발·운영했습니다. 인증, 상태 관리, 성능 개선에서 마주한 제약과 설계 판단을 소개합니다.
-        </p>
-        <div className="actions">
-          <a className="button primary" href="#work">프로젝트 보기 <Arrow>↓</Arrow></a>
-          <a className="button secondary" href={email}>이메일 <Arrow /></a>
-        </div>
-      </section>
-      <section className="wrap projects" id="work" aria-labelledby="work-title">
-        <div className="section-head"><h2 id="work-title">프로젝트</h2></div>
-        <div className="project-grid">
-          {cases.map((item) => <ProjectCard key={item.id} item={item} />)}
-        </div>
-      </section>
-      <aside className="wrap blog-link">
-        <h2>기술 블로그</h2>
-        <a href="/blog/">글 목록 보기 <Arrow /></a>
-      </aside>
+      <TickToc items={tocItems} />
+      <div className="wrap home">
+        <header id="intro" className="intro-block reveal" style={{ '--delay': '0ms' }}>
+          <div className="identity">
+            <h1>{profile.name}</h1>
+            <p className="role">{profile.role}</p>
+          </div>
+          <p className="intro-text">{profile.intro}</p>
+        </header>
+
+        <section
+          className="section reveal"
+          style={{ '--delay': '90ms' }}
+          id="work"
+          aria-labelledby="work-title"
+        >
+          <div className="section-head">
+            <h2 id="work-title">프로젝트</h2>
+          </div>
+          <div className="index-list" data-spring-list="">
+            {cases.map((item) => (
+              <a key={item.id} className="index-row" href={`/work/${item.id}/`}>
+                <div className="index-main">
+                  <span
+                    className="index-title"
+                    style={{ viewTransitionName: `case-title-${item.id}` }}
+                  >
+                    {item.title}
+                  </span>
+                  <span className="index-sub">{item.result}</span>
+                </div>
+                <span className="index-meta">{item.period}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="section reveal"
+          style={{ '--delay': '150ms' }}
+          id="writing"
+          aria-labelledby="writing-title"
+        >
+          <div className="section-head">
+            <h2 id="writing-title">글</h2>
+            <a className="section-link" href="/blog/">
+              전체 글 <Arrow />
+            </a>
+          </div>
+          {posts.length > 0 ? (
+            <div className="index-list" data-spring-list="">
+              {posts.slice(0, 5).map((post) => (
+                <a key={post.slug} className="index-row compact" href={post.url}>
+                  <span className="index-title">{post.title}</span>
+                  <time className="index-meta" dateTime={post.date}>
+                    {post.date}
+                  </time>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p className="muted-note">등록된 글이 없습니다.</p>
+          )}
+        </section>
+
+        <section
+          className="section deferred-section"
+          id="approach"
+          aria-labelledby="approach-title"
+        >
+          <div className="section-head">
+            <h2 id="approach-title">일하는 방식</h2>
+          </div>
+          <ul className="plain-list">
+            {profile.principles.map((principle) => {
+              const linkedPost = principle.relatedPost
+                ? postsBySlug.get(principle.relatedPost)
+                : null;
+              return (
+                <li key={principle.title} className="plain-item">
+                  <strong>{principle.title}</strong>
+                  <p>
+                    {principle.description}
+                    {linkedPost && (
+                      <>
+                        {' '}
+                        <a className="text-link" href={linkedPost.url}>
+                          {linkedPost.title} <Arrow />
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section id="stack" className="section deferred-section" aria-labelledby="stack-title">
+          <div className="section-head">
+            <h2 id="stack-title">기술 스택</h2>
+          </div>
+          <dl className="stack-rows">
+            {profile.stack.map((group) => (
+              <div key={group.group} className="stack-row">
+                <dt>{group.group}</dt>
+                <dd>{group.items.join(' · ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
     </Layout>
   );
 }
 
-function StructureDiagram({ title, caption, children }) {
+function IslandSection({ island, script }) {
+  const headingId = `island-${island.name}-${island.variant ?? 'default'}`;
   return (
-    <figure className="figure">
-      <div className="figure-title"><strong>{title}</strong><span>구조도</span></div>
-      <div className="diagram">{children}</div>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
-
-function AuthDiagram() {
-  return (
-    <StructureDiagram title="공통 인증 모듈" caption="두 사이트가 같은 인증 규칙과 인증 정보를 사용합니다.">
-      <div className="diagram-row"><span>실시간 수업</span><span>동영상 강의</span></div>
-      <div className="diagram-arrow" aria-hidden="true">↓</div>
-      <div className="diagram-node highlight">공통 인증 패키지<small>로그인 · 로그아웃 · 만료 · 갱신</small></div>
-      <div className="diagram-arrow" aria-hidden="true">↕</div>
-      <div className="diagram-node">상위 도메인 쿠키</div>
-    </StructureDiagram>
-  );
-}
-
-function OperationsDiagram() {
-  return (
-    <StructureDiagram title="결제 조회 경로" caption="결제 시 갱신할 값이 늘어나는 대신, 반복 조회에서 조인을 줄였습니다.">
-      <div className="diagram-node"><small>변경 전 · 조회</small>결제 내역 요청 → 테이블 4개 조인</div>
-      <div className="diagram-arrow" aria-hidden="true">↓</div>
-      <div className="diagram-node highlight"><small>변경 후 · 결제</small>결제 시 조회용 컬럼 함께 저장</div>
-      <div className="diagram-node"><small>변경 후 · 조회</small>결제 내역 요청 → 저장된 컬럼 읽기</div>
-    </StructureDiagram>
-  );
-}
-
-function FeedbackSection({ script }) {
-  return (
-    <section className="figure" aria-labelledby="demo-title">
-      <div className="figure-title"><strong id="demo-title">상태 전이 데모</strong><span>가상 수업</span></div>
-      <div id="feedback-demo" />
-      <noscript><p className="demo">상태 전이 데모를 이용하려면 JavaScript를 활성화하세요.</p></noscript>
-      <script type="module" src={script} />
+    <section className="figure" aria-labelledby={headingId}>
+      <div className="figure-title">
+        <strong id={headingId}>{island.title}</strong>
+        <span>{island.badge}</span>
+      </div>
+      <div
+        className="island-host"
+        data-island={island.name}
+        data-island-src={script}
+        data-variant={island.variant}
+        data-island-state="idle"
+      >
+        <p className="demo island-placeholder">인터랙티브 피규어를 준비하고 있습니다…</p>
+      </div>
+      <noscript>
+        <p className="demo">{island.fallback}</p>
+      </noscript>
     </section>
   );
 }
 
-const caseVisuals = {
-  auth: AuthDiagram,
-  feedback: FeedbackSection,
-  operations: OperationsDiagram,
-};
-
-function CaseSection({ section, feedbackScript }) {
-  const Visual = caseVisuals[section.visual];
+function TradeoffTable({ tradeoff }) {
   return (
-    <section className="detail-section">
-      <h2>{section.title}</h2>
-      {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      {Visual && <Visual script={feedbackScript} />}
+    <figure className="figure">
+      <div className="figure-title">
+        <strong>{tradeoff.question}</strong>
+        <span>대안 비교</span>
+      </div>
+      <div className="table-scroll">
+        <table className="tradeoff-table">
+          <thead>
+            <tr>
+              <th scope="col">선택지</th>
+              <th scope="col">장점</th>
+              <th scope="col">트레이드오프</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tradeoff.options.map((option) => (
+              <tr key={option.approach} className={option.selected ? 'is-selected' : undefined}>
+                <th scope="row">{option.approach}</th>
+                <td>{option.pros}</td>
+                <td>{option.cons}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
+function CodeBlock({ code }) {
+  return (
+    <figure className="figure">
+      <div className="figure-title">
+        <strong>{code.caption}</strong>
+        <span>{code.lang}</span>
+      </div>
+      <pre className="code-block">
+        <code>{code.snippet}</code>
+      </pre>
+    </figure>
+  );
+}
+
+function CaseSection({ section, islandScripts }) {
+  const islandScript = section.island ? islandScripts[section.island.name] : null;
+
+  return (
+    <section className="detail-section" id={section.id} aria-labelledby={`heading-${section.id}`}>
+      <h2 id={`heading-${section.id}`}>{section.title}</h2>
+      {section.paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+      {section.tradeoff && <TradeoffTable tradeoff={section.tradeoff} />}
+      {section.code && <CodeBlock code={section.code} />}
+      {section.island && islandScript && (
+        <IslandSection island={section.island} script={islandScript} />
+      )}
       {section.metrics && (
         <dl className="detail-metrics">
           {section.metrics.map(([label, value]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
           ))}
         </dl>
       )}
@@ -169,27 +464,100 @@ function CaseSection({ section, feedbackScript }) {
   );
 }
 
-export function CasePage({ item, feedbackScript }) {
+export function CasePage({
+  profile,
+  item,
+  prevCase,
+  nextCase,
+  relatedPosts,
+  stylesheet,
+  loaderScript,
+  islandScripts,
+}) {
+  const craftScript = islandScripts?.['craft-motion'] ?? null;
+  const hasIslands =
+    Boolean(craftScript) || item.sections.some((section) => Boolean(section.island));
+  const tocItems = [
+    { id: 'overview', label: '개요' },
+    ...item.sections.map((section) => ({ id: section.id, label: section.title })),
+    ...(relatedPosts.length > 0 ? [{ id: 'related', label: '관련 글' }] : []),
+  ];
+
   return (
     <Layout
-      title={item.title + ' | 박동철'}
+      profile={profile}
+      title={`${item.title} | ${profile.name}`}
       description={item.summary}
       path={'/work/' + item.id + '/'}
+      stylesheet={stylesheet}
+      loaderScript={hasIslands ? loaderScript : null}
+      craftScript={craftScript}
     >
+      <TickToc items={tocItems} />
       <article className="wrap detail">
-        <a className="back" href="/#work"><Arrow>←</Arrow> 프로젝트 목록</a>
-        <header className="detail-header">
-          <p className="eyebrow">{item.category}</p>
-          <h1>{item.title}</h1>
-          <p className="article-meta">박동철 <span aria-hidden="true">·</span> {item.period}</p>
-          <Tags items={item.tags} />
+        <a className="back reveal" style={{ '--delay': '0ms' }} href="/">
+          <Arrow>←</Arrow> 돌아가기
+        </a>
+
+        <header id="overview" className="detail-header reveal" style={{ '--delay': '40ms' }}>
+          <p className="detail-domain">{item.domain}</p>
+          <h1 style={{ viewTransitionName: `case-title-${item.id}` }}>{item.title}</h1>
+          <div className="article-meta">
+            <span>{profile.name}</span>
+            <span aria-hidden="true">·</span>
+            <span>{item.period}</span>
+            <span aria-hidden="true">·</span>
+            <span>{item.tags.join(', ')}</span>
+          </div>
         </header>
-        <div className="article-lead">
-          {item.lead.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+
+        {item.metrics?.length > 0 && (
+          <dl className="detail-specs reveal" style={{ '--delay': '90ms' }} aria-label="사례 요약">
+            {item.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt>{metric.label}</dt>
+                <dd>{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div className="article-lead reveal" style={{ '--delay': '130ms' }}>
+          {item.lead.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
+
         {item.sections.map((section) => (
-          <CaseSection key={section.title} section={section} feedbackScript={feedbackScript} />
+          <CaseSection key={section.id} section={section} islandScripts={islandScripts} />
         ))}
+
+        {relatedPosts.length > 0 && (
+          <aside id="related" className="section deferred-section" aria-labelledby="related-posts-title">
+            <div className="section-head">
+              <h2 id="related-posts-title">관련 글</h2>
+            </div>
+            <div className="index-list" data-spring-list="">
+              {relatedPosts.map((post) => (
+                <a key={post.slug} className="index-row compact" href={post.url}>
+                  <span className="index-title">{post.title}</span>
+                  <Arrow />
+                </a>
+              ))}
+            </div>
+          </aside>
+        )}
+
+        <nav className="case-pagination" aria-label="다른 프로젝트">
+          <a className="pagination-link" href={`/work/${prevCase.id}/`}>
+            <span className="pagination-label">← 이전</span>
+            <strong>{prevCase.title}</strong>
+          </a>
+          <a className="pagination-link next" href={`/work/${nextCase.id}/`}>
+            <span className="pagination-label">다음 →</span>
+            <strong>{nextCase.title}</strong>
+          </a>
+        </nav>
       </article>
     </Layout>
   );

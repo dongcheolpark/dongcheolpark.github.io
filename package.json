@@ -6,9 +6,12 @@
     "portfolio"
   ],
   "scripts": {
-    "dev": "bun --filter blog dev",
+    "dev": "bun scripts/dev.mjs",
+    "dev:blog": "bun --filter blog dev",
+    "dev:portfolio": "bun --filter portfolio dev",
     "build:blog": "bun --filter blog build",
     "build:portfolio": "bun --filter portfolio build",
+    "test:portfolio": "bun --filter portfolio test",
     "build": "bun run build:blog && bun run build:portfolio && bash scripts/assemble-pages.sh blog/out portfolio/out dist",
     "lint": "bun --filter blog lint",
     "deploy": "bash scripts/deploy.sh"
