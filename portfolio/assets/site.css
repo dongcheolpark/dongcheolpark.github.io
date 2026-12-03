@@ -11,6 +11,7 @@
   color: var(--text);
   background: var(--page);
   line-height: 1.65;
+  scroll-padding-top: 49px;
   word-break: keep-all;
 }
 
@@ -33,7 +34,16 @@ button { cursor: pointer; }
   padding: 8px 14px;
 }
 .skip:focus { transform: none; }
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  line-height: 1.5;
+}
 .header-inner, .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .header-inner { width: min(1200px, calc(100% - 40px)); min-height: 48px; }
 .brand, nav, .footer > div { display: flex; align-items: center; gap: 12px; }

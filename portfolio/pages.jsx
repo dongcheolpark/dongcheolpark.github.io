@@ -29,7 +29,7 @@ function Layout({ title, description, path, children }) {
             <nav aria-label="주 메뉴">
               <a href="/#work">프로젝트</a>
               <a href="/blog/">블로그</a>
-              <a href={github}>GitHub <Arrow /></a>
+              <a href={github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>
             </nav>
           </div>
         </header>
