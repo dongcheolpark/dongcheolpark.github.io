@@ -1,0 +1,16 @@
+{
+  "name": "dongcheolpark-site",
+  "private": true,
+  "workspaces": [
+    "blog",
+    "portfolio"
+  ],
+  "scripts": {
+    "dev": "bun --filter blog dev",
+    "build:blog": "bun --filter blog build",
+    "build:portfolio": "bun --filter portfolio build",
+    "build": "bun run build:blog && bun run build:portfolio && bash scripts/assemble-pages.sh blog/out portfolio/out dist",
+    "lint": "bun --filter blog lint",
+    "deploy": "bash scripts/deploy.sh"
+  }
+}

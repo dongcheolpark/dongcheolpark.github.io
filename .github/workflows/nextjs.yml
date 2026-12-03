@@ -24,9 +24,6 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./blog
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -36,23 +33,16 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
-      - run: bun install --frozen-lockfile
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Build blog
+      - name: Build portfolio and blog
         run: bun run build
-      - name: Build portfolio
-        working-directory: ./portfolio
-        run: |
-          bun install --frozen-lockfile
-          bun run build "$RUNNER_TEMP/portfolio"
-      - name: Assemble portfolio and blog
-        working-directory: .
-        run: bash scripts/assemble-pages.sh blog/out "$RUNNER_TEMP/portfolio" "$RUNNER_TEMP/pages"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ${{ runner.temp }}/pages
+          path: ./dist
 
   # Deployment job
   deploy:

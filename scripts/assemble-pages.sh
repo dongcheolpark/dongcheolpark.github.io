@@ -7,6 +7,7 @@ destination="${3:?출력 디렉터리를 지정하세요.}"
 
 test -f "$blog_output/blog.html"
 test -f "$portfolio_output/index.html"
+rm -rf "$destination"
 mkdir -p "$destination/blog"
 cp -R "$blog_output/." "$destination/"
 rm -f "$destination/index.txt"

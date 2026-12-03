@@ -1,14 +1,13 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { cases } from './cases.mjs';
 import { CasePage, HomePage } from './pages.jsx';
 
-const destination = process.argv[2];
-if (!destination) throw new Error('출력 디렉터리를 지정하세요.');
-
+const destination = process.argv[2] ?? 'out';
 const output = resolve(destination);
 const assets = join(output, 'portfolio-assets');
+await rm(output, { recursive: true, force: true });
 await mkdir(assets, { recursive: true });
 await cp(new URL('./assets/site.css', import.meta.url), join(assets, 'site.css'));
 
