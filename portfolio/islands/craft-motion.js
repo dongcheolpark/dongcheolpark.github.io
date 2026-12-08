@@ -315,6 +315,32 @@ function initTickToc(toc) {
   resetTargets();
 }
 
+function initCodeCopy() {
+  const buttons = document.querySelectorAll('[data-copy-code]');
+  for (const button of buttons) {
+    if (button.dataset.copyReady) continue;
+    button.dataset.copyReady = '1';
+    let timer = null;
+
+    button.addEventListener('click', async () => {
+      const figure = button.closest('.code-figure');
+      const lines = figure ? [...figure.querySelectorAll('.code-content')] : [];
+      const text = lines.map((line) => line.textContent.replace(/\u200B/g, '')).join('\n');
+      if (!text || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = '복사됨';
+        button.dataset.copied = 'true';
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          button.textContent = '복사';
+          delete button.dataset.copied;
+        }, 1400);
+      } catch {}
+    });
+  }
+}
+
 export function mount(root) {
   const dock = document.querySelector('[data-spring-dock]');
   if (dock && !dock.dataset.springReady) {
@@ -335,6 +361,8 @@ export function mount(root) {
     toc.dataset.springReady = '1';
     initTickToc(toc);
   }
+
+  initCodeCopy();
 
   if (root) {
     root.dataset.springReady = '1';

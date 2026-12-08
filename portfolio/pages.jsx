@@ -1,3 +1,5 @@
+import { highlightCodeLines, parseInlineCode } from './domain/highlight.mjs';
+
 const speculationRules = JSON.stringify({
   prefetch: [
     {
@@ -11,6 +13,19 @@ const speculationRules = JSON.stringify({
 
 function Arrow({ children = '↗' }) {
   return <span aria-hidden="true">{children}</span>;
+}
+
+function RichText({ text }) {
+  const parts = parseInlineCode(text);
+  return parts.map((part, idx) =>
+    part.code ? (
+      <code key={idx} className="inline-code">
+        {part.value}
+      </code>
+    ) : (
+      part.value
+    )
+  );
 }
 
 function DockIcon({ name }) {
@@ -412,9 +427,15 @@ function TradeoffTable({ tradeoff }) {
           <tbody>
             {tradeoff.options.map((option) => (
               <tr key={option.approach} className={option.selected ? 'is-selected' : undefined}>
-                <th scope="row">{option.approach}</th>
-                <td>{option.pros}</td>
-                <td>{option.cons}</td>
+                <th scope="row">
+                  <RichText text={option.approach} />
+                </th>
+                <td>
+                  <RichText text={option.pros} />
+                </td>
+                <td>
+                  <RichText text={option.cons} />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -425,14 +446,48 @@ function TradeoffTable({ tradeoff }) {
 }
 
 function CodeBlock({ code }) {
+  const lines = highlightCodeLines(code.snippet, code.lang);
+  const langLabel = String(code.lang || 'code').toUpperCase();
+
   return (
-    <figure className="figure">
+    <figure className="figure code-figure">
       <div className="figure-title">
         <strong>{code.caption}</strong>
-        <span>{code.lang}</span>
+        <div className="code-figure-meta">
+          <span className="code-lang">{langLabel}</span>
+          <button
+            type="button"
+            className="code-copy-btn"
+            data-copy-code=""
+            aria-label="코드 복사"
+          >
+            복사
+          </button>
+        </div>
       </div>
       <pre className="code-block">
-        <code>{code.snippet}</code>
+        <code>
+          {lines.map((tokens, lineIndex) => (
+            <span key={lineIndex} className="code-line">
+              <span className="code-ln" aria-hidden="true">
+                {lineIndex + 1}
+              </span>
+              <span className="code-content">
+                {tokens.length === 0
+                  ? '\u200B'
+                  : tokens.map((token, tokIndex) =>
+                      token.type === 'plain' ? (
+                        token.value
+                      ) : (
+                        <span key={tokIndex} className={`tok-${token.type}`}>
+                          {token.value}
+                        </span>
+                      )
+                    )}
+              </span>
+            </span>
+          ))}
+        </code>
       </pre>
     </figure>
   );
@@ -445,7 +500,9 @@ function CaseSection({ section, islandScripts }) {
     <section className="detail-section" id={section.id} aria-labelledby={`heading-${section.id}`}>
       <h2 id={`heading-${section.id}`}>{section.title}</h2>
       {section.paragraphs.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+        <p key={paragraph}>
+          <RichText text={paragraph} />
+        </p>
       ))}
       {section.tradeoff && <TradeoffTable tradeoff={section.tradeoff} />}
       {section.code && <CodeBlock code={section.code} />}
@@ -538,7 +595,9 @@ export function CasePage({
 
         <div className="article-lead reveal" style={{ '--delay': '130ms' }}>
           {item.lead.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>
+              <RichText text={paragraph} />
+            </p>
           ))}
         </div>
 
@@ -547,7 +606,9 @@ export function CasePage({
             <h2 id="constraints-title">고려해야 했던 제약</h2>
             <ul>
               {item.constraints.map((constraint) => (
-                <li key={constraint}>{constraint}</li>
+                <li key={constraint}>
+                  <RichText text={constraint} />
+                </li>
               ))}
             </ul>
           </section>
