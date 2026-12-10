@@ -9,7 +9,7 @@ import { profile } from './profile.mjs';
 
 export { profile };
 
-export const cases = [operationsCase, authCase, feedbackCase, frontendCase, sonnetCase];
+export const cases = [feedbackCase, authCase, operationsCase, frontendCase, sonnetCase];
 
 function parseFrontmatter(source) {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);

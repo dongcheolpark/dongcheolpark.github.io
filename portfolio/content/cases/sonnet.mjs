@@ -1,93 +1,84 @@
 export const sonnetCase = {
   id: 'sonnet',
   kind: 'side',
-  domain: '사이드 프로젝트 · 제9회 K-PaaS 공모전 · 4인 팀',
-  scope: '4인 팀(formalbridge) 대표 · 최다 기여(106커밋) · 프로젝트 구조·협업 규약·풀스택·인프라',
+  domain: '사이드 프로젝트 · 4인 팀',
+  scope: '팀 대표 · 초기 아키텍처 · 타입 계층 · 외부 연동 경계 · 개발 환경 설계',
   period: '2025.01–11',
-  title: 'Sonnets — 음악 기록·피드 서비스의 구조 설계와 팀 프로젝트 운영',
+  title: 'Sonnets — E2E 타입 추론과 변경에 강한 계층 구조',
   summary:
-    '감상 순간의 음악과 감정을 기록하고 팔로우 피드로 나누는 사이드 프로젝트입니다. 4인 팀을 이끌며 피처 단위 구조, createService 기반 타입 추론 계층, 비동기 피드 워커와 K-PaaS 배포 파이프라인을 일관된 규칙으로 묶었습니다.',
-  result: '4인 팀 프로젝트 주도(106커밋) · createService 계층 설계 · RabbitMQ·K8s 운영',
+    '음악 감상과 감정을 기록하고 팔로우 피드로 공유하는 4인 팀 웹 서비스다. 초기 아키텍처와 개발 환경 설계를 맡아 커링 DI 기반 E2E 타입 계층, 외부 음악 검색 API 경계, Feature 단위 응집 구조와 PR 검증 기반을 구축했다.',
+  result: '4인 팀 대표 · createService/Loader 타입 계층 · 외부 API 교체 경계 · Feature 구조',
   repo: 'https://github.com/formalBridge/project_alpha',
   repoLabel: 'formalBridge/project_alpha',
-  tags: ['TypeScript', 'Remix', 'PostgreSQL', 'Prisma', 'RabbitMQ', 'Kubernetes', 'Docker'],
+  tags: ['TypeScript', 'Remix', 'PostgreSQL', 'Prisma'],
   metrics: [
-    { label: '팀 구성 · 기여', value: '4인 팀 대표 · 106커밋' },
-    { label: '코드 구조', value: 'Feature 분리 · createService/Loader' },
-    { label: '컨테이너 · 배포', value: '1.2GB→480MB · 단일 배포 23.7초' },
+    { label: '팀 역할', value: '4인 팀 대표 · 아키텍처·DX 주도' },
+    { label: '라우트 경량화 (PR #109)', value: '130줄 → 5줄 얇은 어댑터' },
+    { label: 'API 교체 범위 (PR #113)', value: 'SearchMusic 3줄 수정 · UI 무수정' },
   ],
   lead: [
-    'Sonnets(소네트)는 회사 실무가 아니라 4인 팀(formalbridge)으로 제9회 K-PaaS 활용 공모전에 출품하기 위해 기획·개발·배포한 사이드 프로젝트입니다. 음악을 들으며 떠오른 감정을 30초 안에 기록하고 앨범 커버 타임라인과 팔로우 피드로 되돌아보는 음악 전용 블로그를 만들었습니다.',
-    '이 프로젝트에서 제가 집중한 부분은 두 가지입니다. 첫째는 4명이 약 10개월간 충돌 없이 기능을 쌓고 배포까지 이어갈 수 있도록 코드 계층, 타입 경계, 로컬 개발 환경, CI/CD를 일관된 구조로 관리하는 일이었습니다. 둘째는 `createService`·`createLoader`·`createAction`처럼 의존성 주입과 TypeScript 타입 추론을 활용해, 도메인이 늘어나도 데이터 계층에서 UI까지 타입이 깨지지 않는 구조를 직접 설계하는 일이었습니다.',
+    'Sonnets는 4인 팀이 약 10개월간 기획·개발·배포한 음악 기록·소셜 피드 웹 서비스다. 팀 대표로서 초기 아키텍처와 개발 환경 설계를 맡아, 4명이 병렬로 기능을 개발하면서도 일관된 규칙을 유지할 기준을 세웠다.',
+    '다인 협업에서 반복되는 문제는 네 가지였다. 라우트에 쿼리와 UI가 뒤섞이는 비대화, 스키마 변경 시 수동 DTO가 어긋나는 문제, 외부 음악 검색 API 교체 시 화면까지 수정이 번지는 결합, 팀원 간 로컬 환경 차이다. 각 문제를 계층 경계와 자동 검증으로 푸는 데 집중했다.',
   ],
   constraints: [
-    '4인 팀이 auth·profile·music·search·feed 도메인을 병렬 개발해도 파일 위치와 계층 책임이 흔들리지 않아야 함',
-    'DB 접근(Prisma)을 서비스 함수와 라우트 로더/액션에서 안전하게 주입하면서, 반환 타입이 Remix UI까지 수동 중복 없이 추론되어야 함',
-    '메모 작성 시 팔로워가 많아도 HTTP 응답(50~100ms)이 피드 생성 때문에 지연되지 않고, 워커 재시작 시 메시지가 유실되지 않아야 함',
-    '단일 코드베이스의 개발 속도를 유지하면서 도메인별 배포·스케일링과 로컬 개발 환경 재현을 단순하게 유지해야 함',
+    '4인 병렬 개발에서 라우트·로더·서비스·UI의 파일 위치와 책임 경계가 일관되게 유지되어야 함',
+    'DB 스키마와 관계 조회 옵션이 바뀌어도 수동 DTO 중복 없이 서비스에서 Remix UI까지 타입이 연결되어야 함',
+    '외부 음악 검색 제공자를 교체할 때 상위 페이지와 UI 컴포넌트까지 수정이 번지지 않아야 함',
+    '팀원마다 다른 OS·Node 버전·로컬 DB 설정으로 개발과 PR 검증이 막히지 않아야 함',
   ],
   sections: [
     {
-      id: 'product-flow',
-      title: '서비스 구성과 사용 흐름: 5개 핵심 화면으로 만든 기록 경험',
+      id: 'e2e-type-layer',
+      title: '커링 DI와 E2E 타입 계층',
       paragraphs: [
-        '기존 블로그나 SNS에서는 음악 감상과 기록이 분리되어 있었습니다. 인스타그램 스토리는 24시간 뒤 사라지고, 카카오톡은 이전 기록을 찾기 어려웠으며, 일반 블로그에 곡명·아티스트·앨범 커버를 직접 찾아 올리는 데 최소 3~5분이 걸렸습니다. Sonnets는 Spotify Web API로 메타데이터를 자동 채워 기록 과정을 30초 이내로 줄이고, 댓글 대신 좋아요로만 반응하는 최소화된 소셜 피드에 집중했습니다.',
-        '화면은 좌측 고정 내비게이션(`@핸들`, `피드`, `기록하기`, `설정`)과 상단 통합 검색바(`음악, 메모, 사용자를 검색해보세요`)를 공통 셸로 두고 다섯 가지 핵심 흐름으로 이어집니다. 첫 방문 시 별도 가입 양식 없이 Google OAuth 2.0으로 로그인하면 계정이 자동 생성되어 프로필 화면으로 이동합니다.',
-        '프로필 화면 상단에는 ‘오늘의 추천곡’ 히어로 커버가 놓이고, 하단에는 기록한 메모들이 앨범 커버 그리드(`HISTORY`, 최신순·오래된순 정렬)로 쌓입니다. 상단 검색창에서 곡을 찾으면 결과에서 바로 ‘오늘의 추천곡’으로 지정하거나 ‘메모’ 화면으로 이동해 상단 Spotify 플레이어와 중앙 BlockNote 마크다운 에디터로 기록을 남깁니다. ‘사용자’ 탭에서 다른 리스너를 팔로우하면 좌측 `피드`에서 새 메모를 받아볼 수 있고, `설정`에서 MinIO 기반 프로필 사진과 `@핸들`을 관리합니다.',
+        '서비스 함수가 전역 Prisma 인스턴스를 직접 import하면 의존성이 내부에 숨는다. 테스트나 트랜잭션처럼 다른 DB 클라이언트를 넘겨야 할 때 교체하기도 어렵다. 이를 분리하기 위해 DB를 첫 번째 인자로 주입받는 커링 유틸 `createService`와, 라우트 진입점에서 `db`를 주입하는 `createLoader`를 설계했다.',
+        'DB 스키마와 `include` 옵션이 자주 바뀌는 초기 개발 단계에서는 별도의 DTO 인터페이스를 수동으로 관리할수록 타입 불일치가 잦아진다. `app/features/profile/services.ts`에서는 `Prisma.UserGetPayload`와 `Prisma.UserMusicMemoGetPayload<{ include: { song: true } }>` 같은 Prisma 타입 유틸로 스키마에서 파생된 반환 타입을 고정했다. `createLoader<LoaderReturnType>`가 내부 loader의 반환 타입을 그대로 보존하므로, 수동 DTO 중복 없이 `services → loader → useLoaderData<typeof loader>`까지 E2E 타입 연결이 유지된다.',
+        '이 구조에도 트레이드오프가 있다. 서비스 반환 타입이 Prisma 스키마 구조에 직접 연결되므로, DB 모델과 화면 모델을 완전히 분리해야 하는 도메인에서는 별도 매핑 계층이 필요하다. 또한 `createService` 내부에서 인자 생략을 허용하기 위해 `args ?? ({} as ArgType)` 타입 단언을 두고 있어, 필수 인자 누락을 컴파일 타임에 더 엄격히 막으려면 인자 유무에 따른 오버로드 보완이 필요하다.',
       ],
-      island: {
-        name: 'sonnet-wireframe',
-        title: 'Sonnets 화면 레이아웃 · 사용 흐름 와이어프레임',
-        badge: '직접 조작 가능',
-        fallback:
-          '좌측 내비게이션(@핸들·피드·기록하기·설정)과 상단 통합 검색바를 중심으로 프로필(오늘의 추천곡·HISTORY), 검색(음악/사용자), Spotify 플레이어+메모 작성, 팔로우 피드, 설정 화면으로 구성됩니다.',
-      },
-    },
-    {
-      id: 'architecture-and-create-service',
-      title: '팀 협업 구조와 createService·createLoader 기반 타입 추론 계층',
-      paragraphs: [
-        '4명이 동시에 여러 기능을 개발할 때 가장 먼저 생기는 문제는 라우트 파일 안에 DB 쿼리, 입력 검증, 외부 API 호출, UI가 뒤섞이는 것입니다. 이를 막기 위해 `app/routes/`는 얇은 진입점으로만 두고 실제 구현은 도메인별 `app/features/{auth,profile,music,search,feed}` 아래 `loader`, `action`, `services`, `schema`, `pages`, `components`로 분리했습니다. 외부 시스템 연동(Google OAuth·JWT, Spotify API, MinIO)은 `app/external/` 경계 뒤에 모아 두어, 초기 MusicBrainz API를 Spotify Web API로 교체할 때도 `SearchMusic`과 `IMusicSearchAPI` 경계 덕분에 상위 기능 코드를 거의 건드리지 않았습니다.',
-        '데이터 계층의 핵심으로 `createService`와 `createLoader`·`createAction` 래퍼를 설계했습니다. 서비스 함수가 전역 DB 인스턴스를 직접 import하지 않고 `(db: PrismaClient) => (args?: ArgType) => Promise<ReturnType>` 커링 형태로 DB를 주입받도록 만들어, 함수의 의존성과 입출력 경계를 명확히 했습니다. 호출 측에서는 `fetchUserProfile(db)({ userId })`처럼 입력 인자와 반환 타입이 제네릭으로 자동 연결됩니다.',
-        '여기에 Prisma의 `Prisma.*GetPayload<{ include: ... }>`로 관계 포함 반환 타입을 정확히 추론하고, `createLoader<LoaderReturnType>`가 내부 `loader`의 반환 타입을 그대로 보존해 반환하도록 구성했습니다. 덕분에 DB 스키마·`include` 옵션이 바뀌어도 별도의 DTO 타입을 수동으로 다시 적지 않고 `services → loader → Remix 컴포넌트(useLoaderData<typeof loader>)`까지 타입이 끊기지 않고 추론됩니다. 또한 서버에서는 `PrismaClient` 싱글턴(`getPrisma.tsx`)을 주입해 요청마다 커넥션이 중복 생성되지 않도록 관리했습니다.',
+      links: [
+        {
+          label: 'createService.ts 코드 보기',
+          href: 'https://github.com/formalBridge/project_alpha/blob/main/app/utils/createService.ts',
+        },
       ],
       tradeoff: {
-        question: '팀 개발에서 DB 접근과 라우트 간 타입 연결을 어떻게 표준화할 것인가',
+        question: '서비스 계층의 DB 의존성과 UI 간 타입 전달 방식',
         options: [
           {
-            approach: '각 라우트에서 Prisma 직접 호출 + 수동 DTO 타입 정의',
-            pros: '초기 보일러플레이트 없이 바로 쿼리 작성 가능',
-            cons: '라우트와 DB가 강결합되고, 스키마·include 변경 시 DTO 타입 불일치가 쉽게 발생',
+            approach: '전역 Prisma import + 수동 DTO 인터페이스 매핑',
+            pros: 'DB 스키마와 도메인·화면 모델을 분리해 노출 필드를 명시적으로 통제할 수 있다',
+            cons: '스키마·include 변경마다 DTO와 매퍼를 수동 동기화해야 하고, DB 의존성 교체가 어렵다',
           },
           {
-            approach: 'Feature 계층 분리 + createService 커링·createLoader 제네릭 타입 추론 (채택)',
-            pros: 'DB 의존성 주입 통일, 서비스→로더→UI까지 엔드투엔드 타입 추론 유지, 팀원 간 코드 패턴 일관화',
-            cons: '초기에 디렉터리 규칙과 래퍼 사용법을 팀 내에서 합의·공유해야 함',
+            approach: 'createService·createLoader 커링 DI + Prisma.*GetPayload (채택)',
+            pros: '수동 DTO 중복 없이 스키마→서비스→로더→UI까지 E2E 타입 연결을 유지하고 DB 의존성을 명시한다',
+            cons: '서비스 반환 타입이 Prisma 스키마에 결합되며, 함수 정의 시 Prisma.*GetPayload 제네릭 명시가 필요하다',
             selected: true,
           },
         ],
       },
       code: {
-        caption: '실제 커링·타입 추론 유틸 및 사용 예시 (createService.ts / createLoader.tsx / profile/services.ts)',
+        caption: '커링 DI 유틸과 Prisma 타입 유틸 적용 예시 (createService.ts / createLoader.tsx / profile/services.ts)',
         lang: 'ts',
-        snippet: `// app/utils/createService.ts — DB 주입 커링 + 입출력 제네릭 추론
-export default function createService<
-  ArgType extends Record<string, unknown>,
-  ReturnType
->(serviceCallback: (db: PrismaClient, args: ArgType) => Promise<ReturnType>) {
+        snippet: `// app/utils/createService.ts
+export default function createService<ArgType extends Record<string, unknown>, ReturnType>(
+  serviceCallback: (db: PrismaClient, args: ArgType) => Promise<ReturnType>
+) {
   return (db: PrismaClient) => (args?: ArgType) => {
     return serviceCallback(db, args ?? ({} as ArgType));
   };
 }
 
-// app/utils/createLoader.tsx — db 주입 후에도 LoaderReturnType 그대로 보존
+// app/utils/createLoader.tsx
 export default function createLoader<LoaderReturnType>(
   loader: (args: LoaderFunctionArgs & { db: PrismaClient }) => LoaderReturnType
 ) {
-  return (args: LoaderFunctionArgs) => loader({ ...args, db: prisma });
+  return (args: LoaderFunctionArgs) => {
+    return loader({ ...args, db: prisma });
+  };
 }
 
-// app/features/profile/services.ts — Prisma GetPayload로 관계 타입까지 추론
+// app/features/profile/services.ts
 export const fetchUserMusicMemo = createService<
   { userId: number; sortOrder?: 'asc' | 'desc' },
   Prisma.UserMusicMemoGetPayload<{ include: { song: true } }>[]
@@ -97,72 +88,59 @@ export const fetchUserMusicMemo = createService<
       },
     },
     {
-      id: 'data-model-and-auth',
-      title: '프로젝트 관리: 개발 환경 통일, 데이터 모델과 Stateless 인증',
+      id: 'external-api-boundary',
+      title: '외부 음악 검색 API 경계와 교체',
       paragraphs: [
-        '팀원이 각자 다른 OS·Node 버전·로컬 DB 설정으로 막히지 않도록 `.nvmrc`·`.tool-versions`와 `docker-compose.yml`로 앱과 PostgreSQL 개발 환경을 통일했고, `pnpm docker:dev` 한 줄로 실행할 수 있게 정리했습니다. PR 단계에서는 GitHub Actions의 `CodeCheck`(ESLint·Prettier·TypeScript)와 `BuildCheck`를 자동 실행해 병합 전 오류를 미리 걸렀습니다.',
-        'PostgreSQL 스키마는 도메인 불변식을 DB 제약으로 고정했습니다. `Song`은 `[title, artist]` 복합 유니크 제약으로 중복 곡 저장을 막고, `UserRanking`은 `[userId, songId]`와 `[userId, rank]` 이중 유니크 제약으로 랭킹 충돌을 차단했습니다. `UserMusicMemo`는 `[userId, songId]` 유니크 제약 아래 태그·좋아요를 연결했고, `Follow`는 `[followerId, followingId]` 유니크 및 양방향 인덱스를 두었습니다.',
-        '인증은 비밀번호 관리 부담과 가입 장벽을 줄이기 위해 Google OAuth 2.0 Authorization Code Flow만 제공했습니다. OAuth 콜백에서 일회용 `code`와 Kubernetes Secret의 `client_secret`을 서버 간 교환해 자동 가입·로그인을 마친 뒤, 서버 세션을 두지 않는 HttpOnly JWT 쿠키(만료 7일, TLS 적용)를 발급해 다중 Pod 환경에서도 Stateless하게 인증을 검증했습니다.',
+        '외부 음악 검색 API의 응답 형식은 제공자마다 다르다. 검색 페이지나 서비스 코드가 특정 API 응답 스키마에 직접 의존하면, 제공자를 바꿀 때 호출부 전체를 수정해야 한다. 이를 막기 위해 `app/external/music/IMusicSearchAPI.ts`에 `SearchParams`와 `MusicInfo` 공통 타입을 두고, `app/external/music/SearchMusic.ts`의 `SearchMusic` 클래스가 `SearchParams`를 받아 `Promise<MusicInfo[]>`를 반환하는 래퍼 경계를 제공하도록 분리했다.',
+        '초기 MusicBrainz API를 Spotify API로 전면 교체할 때(`PR #113`) 이 경계가 실제로 검증됐다. 기존 구현을 제거하고 새 클라이언트를 추가한 뒤 래퍼 계층만 3줄 수정해 전환을 마쳤고, 상위 UI와 페이지 라우트는 수정하지 않았다.',
+        '교체 후 실제 코드에는 개선 여지도 남아 있다. `SearchMusic` 생성자가 추상 인터페이스 대신 구체 클래스 `SpotifyAPI`를 직접 받고(`constructor(private musicAPI: SpotifyAPI)`), `IMusicSearchAPI.ts`에도 `mbid?`처럼 MusicBrainz 시절 필드 흔적이 남아 있다. 1차 래퍼 경계로 UI 수정 파급은 막았지만, 구현체 의존성 역전(DIP)과 레거시 필드 정리는 후속 과제로 남겼다.',
+      ],
+      bullets: [
+        '`app/external/music/musicBrainz.ts` 삭제 (-61줄)',
+        '`app/external/music/SpotifyAPI.ts` 추가 (+106줄)',
+        '`app/external/music/SearchMusic.ts` 3줄 수정 (+3 / -3줄) · UI 및 페이지 코드 무수정',
+      ],
+      links: [
+        {
+          label: 'PR #113 · MusicBrainz → Spotify API 교체',
+          href: 'https://github.com/formalBridge/project_alpha/pull/113',
+        },
       ],
     },
     {
-      id: 'async-feed-worker',
-      title: '팔로워 피드 Fan-out을 RabbitMQ와 독립 워커로 비동기 분리했습니다',
+      id: 'feature-cohesion',
+      title: '얇은 라우트와 Feature 응집',
       paragraphs: [
-        '메모 작성 시 팔로워들의 `FeedData`를 HTTP 요청 안에서 동기 삽입하면, 팔로워가 500명만 되어도 2~3초 이상 대기하게 되고 중간 실패 시 롤백 경계도 모호해집니다. 음악 블로그 피드는 몇 초의 최종 일관성을 허용할 수 있다고 판단해, 웹 서버는 메모 저장(50~100ms) 직후 RabbitMQ `feed.create` durable 큐에 `{ memoId, authorId }`를 `persistent: true`로 발행(10ms 미만)하고 즉시 응답하도록 분리했습니다.',
-        '독립 배포된 `workers/feed` 워커는 `prefetch(1)`로 과부하를 막고 팔로워를 1,000건씩 묶어 `prisma.feedData.createMany(..., { skipDuplicates: true })`로 배치 삽입합니다. 완료 시에만 `ack`하고 실패 시 `nack`으로 재큐잉하며, `SIGINT`/`SIGTERM` 시 채널·커넥션·Prisma를 순서대로 닫는 Graceful Shutdown을 구현했습니다.',
+        'Remix는 라우트 파일 하나에 `loader`, `action`, 화면 컴포넌트를 함께 둘 수 있어 초기 속도는 빠르다. 하지만 기능이 늘어나면 라우트 파일 안에 DB 쿼리, 입력 스키마, 상태 처리, UI 마크업이 한꺼번에 쌓인다. 4명이 동시에 작업할수록 파일 책임이 흐려지고 병합 충돌이 잦아졌다.',
+        '라우트를 파일 기반 라우팅과 Feature 모듈을 잇는 얇은 어댑터로 제한하고, 실제 구현은 `app/features/{domain}` 아래 `loader.ts`, `action.ts`, `services.ts`, `schema.ts`, `pages/`, `components/`로 응집했다. `PR #109`에서 `app/routes/profile.$userId.tsx`를 +2 / -130줄로 정리해 기존 130줄짜리 라우트를 5줄짜리 진입점으로 축소했다.',
+        '기술 레이어(`loaders/`, `services/`, `components/`) 기준이 아니라 Feature 단위로 묶은 이유는 변경 응집도 때문이다. 한 도메인의 요청 처리부터 UI까지 한 디렉터리에 모이면 4명이 도메인별로 병렬 개발할 때 탐색 비용과 충돌 범위가 줄어든다. 대신 여러 Feature가 공유하는 컴포넌트와 유틸의 배치 기준을 팀 규칙으로 꾸준히 맞춰야 하는 부담이 따른다.',
+      ],
+      links: [
+        {
+          label: 'PR #109 · Profile Page Feature 리팩터링',
+          href: 'https://github.com/formalBridge/project_alpha/pull/109',
+        },
       ],
       code: {
-        caption: '실제 워커 구현 발췌 (workers/feed/src/index.ts)',
+        caption: 'PR #109 리팩터링 이후 5줄 어댑터로 축소된 라우트 (app/routes/profile.$userId.tsx)',
         lang: 'ts',
-        snippet: `const BATCH_SIZE = 1000;
-for (let i = 0; i < followers.length; i += BATCH_SIZE) {
-  const batch = followers.slice(i, i + BATCH_SIZE);
-  await prisma.feedData.createMany({
-    data: batch.map((f) => ({ userId: f.followerId, memoId })),
-    skipDuplicates: true,
-  });
-}
+        snippet: `import { profileLayoutLoader } from 'app/features/profile/loader';
+import ProfilePage from 'app/features/profile/pages/profile';
 
-channel.consume(QUEUE_NAME, async (msg) => {
-  if (!msg) return;
-  try {
-    await createFeedsForFollowers(JSON.parse(msg.content.toString()));
-    channel.ack(msg);
-  } catch {
-    channel.nack(msg, false, true);
-  }
-}, { noAck: false });`,
-      },
-      island: {
-        name: 'sonnet-lab',
-        variant: 'fanout',
-        title: 'RabbitMQ 비동기 피드 파이프라인',
-        badge: '시뮬레이터',
-        fallback:
-          '메모 작성 시 웹 서버가 feed.create 큐에 메시지를 발행하고, 독립 워커가 1,000건 배치로 FeedData를 생성한 뒤 ACK합니다.',
+export const loader = profileLayoutLoader;
+export default ProfilePage;`,
       },
     },
     {
-      id: 'k8s-and-cicd',
-      title: 'K-PaaS 경로별 배포·CI/CD 분리와 운영에서 확인한 한계',
+      id: 'team-dev-env',
+      title: '로컬 환경 통일과 PR 검증',
       paragraphs: [
-        '4인 팀 규모에서 저장소를 완전히 쪼개는 MSA 대신, 단일 Remix 코드베이스를 유지하면서 K-PaaS Kubernetes의 Nginx Ingress 경로(`/music`, `/profile`, `/auth`, `/`)로 서비스별 Deployment와 HPA를 나누는 방식을 택했습니다. 프로필 이미지는 별도 호스트(`file.formabridge.cc`, MinIO 50GB PVC)로 분리했고, PostgreSQL(20GB PVC)·RabbitMQ(10GB PVC)는 StatefulSet으로, DB 마이그레이션은 별도 K8s Job으로 관리했습니다. 모든 배포는 `maxSurge: 1, maxUnavailable: 0` Rolling Update와 Readiness(5초)/Liveness(30초) Probe로 구성했습니다.',
-        '컨테이너는 Multi-stage Alpine 빌드, 의존성 레이어 캐싱, non-root 실행을 적용해 이미지 크기를 1.2GB에서 480MB로 60% 이상 줄이고 재빌드 시간을 5분에서 1분으로 80% 단축했습니다. CI/CD는 GitHub Actions(이미지 빌드·SHA 태깅·GHCR 푸시)와 NHN Cloud Pipeline(4개 스테이지 독립 배포: 전체 125.3초, 단일 서비스 23.7초, 이전 태그 롤백 약 2분)으로 책임을 나누어 `kubeconfig` 외부 노출을 없앴습니다.',
-        '운영을 마치며 한계도 명확히 확인했습니다. 로그와 모니터링을 `kubectl logs`와 기본 대시보드에 의존해 Pod 재시작 시 이전 로그 추적과 구간별 지연 분석이 어려웠고, 인증도 7일 만료 JWT까지만 구현해 Refresh Token 연장은 마치지 못했습니다. 이후에는 Prometheus·Grafana 메트릭, ELK 중앙 로그, Jaeger 분산 추적과 Refresh Token 도입을 후속 과제로 정리했습니다.',
+        '아키텍처와 타입 규칙을 정해도 팀원마다 로컬 Node 버전이나 PostgreSQL 환경이 다르면 개발 초입에서 시간이 새기 쉽다. `.nvmrc`와 `.tool-versions`로 런타임 버전을 맞추고, `docker-compose.yml`과 `pnpm docker:dev`(`docker-compose up --build -d`) 원커맨드로 앱과 PostgreSQL 로컬 환경을 통일했다.',
+        '병합 단계의 품질 검증은 수동 리뷰에만 맡기지 않고 GitHub Actions로 자동화했다. PR마다 `.github/workflows/CodeCheck.yml`과 `BuildCheck.yml`이 실행되도록 구성해 코드 스타일·타입 오류·빌드 실패를 병합 전에 걸러냈다. 덕분에 리뷰어는 포맷이나 타입 에러 대신 도메인 로직과 계층 경계에 집중할 수 있었다.',
       ],
-      island: {
-        name: 'sonnet-lab',
-        variant: 'k8s',
-        title: 'Nginx Ingress 경로 라우팅 · HPA',
-        badge: '인터랙션',
-        fallback:
-          'Nginx Ingress가 /music, /profile, /auth, file.* 경로를 각각의 Kubernetes 서비스로 라우팅하고 HPA로 독립 스케일링합니다.',
-      },
-      metrics: [
-        ['Docker 이미지 크기', '1.2GB → 480MB (60%+↓)'],
-        ['이미지 재빌드 시간', '5분 → 1분 (80%↓)'],
-        ['단일 서비스 배포 / 롤백', '23.7초 / 약 2분'],
+      bullets: [
+        '런타임·DB 환경 통일: `.nvmrc`, `.tool-versions`, `docker-compose.yml`, `pnpm docker:dev` 원커맨드 실행',
+        'PR 자동 검증: `.github/workflows/CodeCheck.yml`(ESLint·Prettier·TypeScript), `BuildCheck.yml`',
       ],
     },
   ],

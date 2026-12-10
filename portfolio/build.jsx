@@ -124,8 +124,6 @@ const vanillaIslands = [
   'auth-lab',
   'operations-lab',
   'frontend-lab',
-  'sonnet-lab',
-  'sonnet-wireframe',
 ];
 for (const name of vanillaIslands) {
   const size = islandSizes[name] ?? 0;

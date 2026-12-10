@@ -4,49 +4,46 @@ export const profile = {
   role: '소프트웨어 엔지니어',
   title: '박동철 | 소프트웨어 엔지니어',
   description:
-    'React와 Ruby on Rails로 에듀테크 서비스를 개발·운영한 소프트웨어 엔지니어 박동철의 포트폴리오입니다. 조회 성능·저장 비용, 인증 통합, 상태 모델링, 개발 환경 개선 사례를 소개합니다.',
+    '에듀테크 서비스에서 TypeScript·React와 Ruby on Rails로 제품을 개발·운영한 소프트웨어 엔지니어 박동철의 포트폴리오. 상태 모델링, 인증·라우팅 통합, DB·스토리지 병목 개선, 개발 환경 구축 사례를 정리했다.',
   intro:
-    'React와 Ruby on Rails로 에듀테크 서비스를 개발·운영했습니다. 사용자의 문제에서 출발해 웹앱·서버·인프라 경계를 넘어 단순하고 일관된 구조로 해결한 판단을 정리했습니다.',
+    '약 2년간 8인 개발팀에서 유료 고객이 400명에서 1,100명으로 성장한 온라인 교육 서비스를 TypeScript·React와 Ruby on Rails로 개발·운영했다. 2년차부터 요청 부서와 직접 소통하며 요구사항을 구체화하고 설계·구현·배포·후속 개선까지 독립적으로 수행했다. 이력서에 압축한 의사결정의 배경, 검토한 대안, 구현 경계를 사례별로 정리했다.',
   links: {
     email: 'mailto:dongcheolpark02@gmail.com',
     github: 'https://github.com/dongcheolpark',
     linkedin: 'https://www.linkedin.com/in/%EB%8F%99%EC%B2%A0-%EB%B0%95-51a99829a/',
   },
-  highlights: [
-    { label: '결제 내역 조회', value: '4초 → 0.1초' },
-    { label: '개발 서버 시작', value: '60초 → 10초' },
-    { label: '배포 빌드', value: '120초 → 30초' },
-    { label: '월 저장 비용', value: '약 100만 원 절감' },
-  ],
   principles: [
     {
-      title: '현장의 제약부터 확인합니다',
-      description: 'CS·교사·운영 현장의 실제 사용 흐름을 먼저 보고 요구사항을 정리합니다.',
-      relatedPost: null,
-    },
-    {
-      title: '책임이 드러나는 구조를 만듭니다',
-      description: '화면 표시와 업무 규칙을 분리해 규칙이 바뀌어도 수정 범위를 좁힙니다.',
+      title: '복잡한 요구사항을 간단한 구조로 설계',
+      description:
+        '표면적인 요청보다 목적과 현장의 운영 흐름을 먼저 확인하고, 비즈니스 규칙과 UI 렌더링 책임을 분리해 변경 범위를 좁힌다.',
       relatedPost: 'functional_thinking',
     },
     {
-      title: '병목이 있는 곳으로 들어갑니다',
-      description: '빌드 환경, DB 쿼리, 저장 비용, 분산 인프라까지 제품에 영향을 주는 병목을 측정하고 개선합니다.',
+      title: '서비스의 기술적 병목과 비효율 해소',
+      description:
+        '역할에 경계를 두지 않고 필요한 문제라면 백엔드·DB·스토리지까지 직접 파고들어 정합성과 복구 경로를 지키며 해결한다.',
       relatedPost: 'good_code',
+    },
+    {
+      title: '팀이 더 빠르고 안전하게 개발할 수 있는 환경 구축',
+      description:
+        '운영 중인 코드베이스의 빌드 피드백 루프를 단축하고, 회귀 영향도가 높은 핵심 로직에 검증을 집중해 변경 비용을 낮춘다.',
+      relatedPost: 'procedural_programming',
     },
   ],
   stack: [
     {
-      group: '백엔드 · 데이터',
-      items: ['Ruby on Rails', 'TypeScript', 'Prisma', 'MySQL', 'PostgreSQL', 'RabbitMQ'],
-    },
-    {
       group: '프론트엔드',
-      items: ['React', 'Remix', 'Redux', 'TanStack Query'],
+      items: ['TypeScript', 'React', 'Redux', 'TanStack Query'],
     },
     {
-      group: '인프라 · 빌드 · 테스트',
-      items: ['Kubernetes', 'Docker', 'AWS S3', 'MinIO', 'Vite', 'Vitest', 'RSpec', 'GitHub Actions'],
+      group: '백엔드 · 데이터',
+      items: ['Ruby', 'Ruby on Rails', 'MySQL'],
+    },
+    {
+      group: '빌드 · CI/CD · 테스트',
+      items: ['Webpack', 'Vite', 'GitHub Actions', 'RSpec', 'Vitest'],
     },
   ],
 };

@@ -128,3 +128,8 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Resume / Portfolio PDFs
+*이력서*.pdf
+*포트폴리오*.pdf
+

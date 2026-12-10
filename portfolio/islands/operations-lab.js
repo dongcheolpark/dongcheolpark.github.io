@@ -8,8 +8,8 @@ function mountQuery(root) {
     <div class="craft-fig">
       <div class="craft-controls craft-controls-split">
         <div class="seg-group" role="group" aria-label="조회 방식">
-          <button type="button" data-mode="before" aria-pressed="false">변경 전 · 4개 조인</button>
-          <button type="button" data-mode="after" aria-pressed="true">변경 후 · 단일 컬럼</button>
+          <button type="button" data-mode="before" aria-pressed="false">변경 전 · 다중 1:N JOIN</button>
+          <button type="button" data-mode="after" aria-pressed="true">변경 후 · 비정규화 단일 읽기</button>
         </div>
         <button type="button" class="craft-action-btn" data-run>조회 실행</button>
       </div>
@@ -63,8 +63,8 @@ function mountQuery(root) {
     timer.textContent = mode === 'before' ? '4.0s' : '0.1s';
     note.textContent =
       mode === 'before'
-        ? '약 20만 건 이상 테이블 4개를 매 조회마다 조인합니다. (조회 실행으로 속도 차이를 비교할 수 있습니다)'
-        : '결제 시 조회용 컬럼을 함께 저장해 내역을 열 때는 단일 레코드만 읽습니다.';
+        ? '약 20만 건 이상 테이블 4개를 매 조회마다 다중 1:N JOIN으로 합친다.'
+        : '쓰기 시점 비정규화로 조회용 컬럼을 저장해 단일 레코드만 읽는다.';
   }
 
   function runSimulation() {
@@ -80,7 +80,7 @@ function mountQuery(root) {
       return;
     }
 
-    note.textContent = mode === 'before' ? '4개 테이블 조인 실행 중…' : '저장된 컬럼 읽는 중…';
+    note.textContent = mode === 'before' ? '다중 1:N JOIN 실행 중…' : '비정규화 컬럼 읽는 중…';
 
     function frame(now) {
       const p = Math.min(1, (now - start) / durationMs);
@@ -104,8 +104,8 @@ function mountQuery(root) {
         timer.textContent = `${targetSec.toFixed(1)}s`;
         note.textContent =
           mode === 'before'
-            ? '조회 완료 (4.0s) · 같은 조건을 변경 후로 전환해 비교해 보세요.'
-            : '조회 완료 (0.1s) · 조인 없이 40배 빠르게 응답했습니다.';
+            ? '조회 완료 (4.0s) · 변경 후 모드로 전환해 응답 시간 차이를 비교할 수 있다.'
+            : '조회 완료 (0.1s) · 다중 조인을 제거해 평균 4초에서 0.1초로 단축됐다.';
       }
     }
 
@@ -133,35 +133,35 @@ function mountArchive(root) {
       source: '미참조 후보 추출',
       glacier: '대기',
       cost: '기존 비용',
-      note: '강의와 연결되지 않은 영상 목록을 스크립트로 추출합니다.',
+      note: '어떤 강의와도 연결되지 않은 미참조 동영상 목록을 스크립트로 추출한다.',
     },
     {
       label: '2. 재확인',
       source: '실제 참조 0건 검증',
       glacier: '백업 준비',
       cost: '기존 비용',
-      note: '오삭제를 막기 위해 실제로 참조하는 강의가 없는지 다시 확인합니다.',
+      note: '누락된 참조로 인한 오삭제를 막기 위해 실제 참조 여부를 이중 교차 확인한다.',
     },
     {
       label: '3. 백업',
       source: '원본 유지',
       glacier: 'Deep Archive 보관',
       cost: '백업 완료',
-      note: '원본을 삭제하기 전 S3 Glacier Deep Archive에 백업합니다.',
+      note: '원본 파일을 정리하기 전 AWS S3 Glacier Deep Archive에 백업한다.',
     },
     {
       label: '4. 정리',
       source: '미사용 원본 제거',
       glacier: 'Deep Archive 보관',
       cost: '월 약 100만 원 절감',
-      note: '아카이브 비용을 포함해 월 저장 비용을 약 100만 원 줄였습니다.',
+      note: '아카이브 보관 비용을 포함하고도 월 저장 비용을 약 100만 원 절감했다.',
     },
     {
       label: '5. 복구',
       source: '필요 영상 복원',
       glacier: '백업에서 복구 검증',
       cost: '복구 경로 실증',
-      note: '이후 강의 재제작에 필요해진 영상을 백업에서 실제로 복구했습니다.',
+      note: '정리 이후 강의 재제작에 필요해진 영상을 백업에서 실제로 복구해 경로를 검증했다.',
     },
   ];
 

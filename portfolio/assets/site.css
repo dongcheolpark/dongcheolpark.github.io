@@ -581,6 +581,21 @@ button { cursor: pointer; }
   line-height: 1.35;
 }
 .detail-section > .figure { margin-top: 22px; }
+.detail-bullets {
+  margin-top: 14px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: #262626;
+  font-size: var(--text-body);
+  line-height: 1.75;
+}
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+}
 
 .detail-metrics {
   display: grid;
@@ -842,11 +857,14 @@ button { cursor: pointer; }
 }
 .craft-box.is-pulsing { animation: box-pulse .42s ease; }
 .craft-box.is-active { border-color: var(--line-strong); background: var(--page); }
+.craft-box.is-mismatch { border-style: dashed; border-color: var(--text); background: var(--page); }
 .craft-box.is-dim { opacity: .35; }
 .craft-box-wide { text-align: center; }
 .craft-kicker { color: var(--subtle); font-size: var(--text-meta); }
+.craft-box.is-mismatch .craft-kicker { color: var(--text); font-weight: var(--weight-medium); }
 .craft-box strong { color: var(--text); font-size: var(--text-body); font-weight: var(--weight-medium); }
 .craft-connector { text-align: center; color: var(--subtle); font-size: var(--text-meta); }
+.craft-connector.is-mismatch { color: var(--text); font-weight: var(--weight-medium); }
 .craft-note { color: var(--muted); font-size: var(--text-meta); min-height: 1.5em; }
 
 .craft-url-pill {

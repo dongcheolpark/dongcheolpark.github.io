@@ -504,6 +504,30 @@ function CaseSection({ section, islandScripts }) {
           <RichText text={paragraph} />
         </p>
       ))}
+      {section.bullets?.length > 0 && (
+        <ul className="detail-bullets">
+          {section.bullets.map((bullet) => (
+            <li key={bullet}>
+              <RichText text={bullet} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {section.links?.length > 0 && (
+        <div className="detail-links">
+          {section.links.map((link) => (
+            <a
+              key={link.href}
+              className="section-link"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label} <Arrow />
+            </a>
+          ))}
+        </div>
+      )}
       {section.tradeoff && <TradeoffTable tradeoff={section.tradeoff} />}
       {section.code && <CodeBlock code={section.code} />}
       {section.island && islandScript && (

@@ -6,13 +6,13 @@ function mountBuild(root) {
       label: '개발 서버 시작',
       before: 60,
       after: 10,
-      note: '개발 서버 시작 시간이 약 60초에서 10초로 83% 단축되었고, 저장 시 전체 새로고침 없이 HMR이 반영됩니다.',
+      note: '개발 서버 시작 시간이 약 60초에서 10초로 83% 단축됐고, 저장 시 전체 새로고침 없이 HMR이 반영된다.',
     },
     prod: {
       label: '배포 빌드',
       before: 120,
       after: 30,
-      note: '배포 빌드 시간이 약 120초에서 30초로 75% 단축되었습니다.',
+      note: '배포 빌드 시간이 약 120초에서 30초로 75% 단축됐다.',
     },
   };
 
@@ -122,75 +122,6 @@ function mountBuild(root) {
   setStatic();
 }
 
-function mountState(root) {
-  let mode = 'split';
-
-  const views = {
-    redux: {
-      server: ['Action / Action Creator 작성', 'Reducer 분기 작성', '로딩·실패·캐시 직접 관리'],
-      client: ['UI·클라이언트 상태 관리'],
-      note: '서버에서 가져오는 API마다 반복되는 상태 관리 코드를 매번 작성해야 했습니다.',
-    },
-    split: {
-      server: ['TanStack Query로 로딩·실패·캐시 위임', '신규·자주 바뀌는 기능부터 점진 전환'],
-      client: ['클라이언트 상태는 Redux에 유지'],
-      note: '전환 범위를 한 번에 넓히지 않으면서 새 API 연결 시 반복 코드를 줄였습니다.',
-    },
-  };
-
-  root.innerHTML = `
-    <div class="craft-fig">
-      <div class="craft-controls">
-        <div class="seg-group" role="group" aria-label="상태 관리 구조">
-          <button type="button" data-mode="redux" aria-pressed="false">변경 전 · Redux 단독</button>
-          <button type="button" data-mode="split" aria-pressed="true">변경 후 · 책임 분리</button>
-        </div>
-      </div>
-      <div class="craft-grid-2">
-        <div class="craft-box">
-          <span class="craft-kicker">서버 데이터</span>
-          <ul class="craft-bullets" data-server></ul>
-        </div>
-        <div class="craft-box">
-          <span class="craft-kicker">클라이언트 상태</span>
-          <ul class="craft-bullets" data-client></ul>
-        </div>
-      </div>
-      <p class="craft-note" role="status" data-note></p>
-    </div>
-  `;
-
-  const segGroup = root.querySelector('.seg-group');
-  const syncSeg = attachSpringSegment(segGroup);
-  const buttons = [...segGroup.querySelectorAll('button')];
-  const serverEl = root.querySelector('[data-server]');
-  const clientEl = root.querySelector('[data-client]');
-  const noteEl = root.querySelector('[data-note]');
-
-  function render() {
-    const v = views[mode];
-    serverEl.innerHTML = v.server.map((item) => `<li>${item}</li>`).join('');
-    clientEl.innerHTML = v.client.map((item) => `<li>${item}</li>`).join('');
-    noteEl.textContent = v.note;
-  }
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      mode = btn.dataset.mode;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      syncSeg();
-      render();
-    });
-  });
-
-  render();
-}
-
 export function mount(root) {
-  const variant = root.dataset.variant ?? 'build';
-  if (variant === 'state') {
-    mountState(root);
-  } else {
-    mountBuild(root);
-  }
+  mountBuild(root);
 }
