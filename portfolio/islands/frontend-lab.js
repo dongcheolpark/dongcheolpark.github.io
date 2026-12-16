@@ -26,7 +26,7 @@ function mountBuild(root) {
           <button type="button" data-key="dev" aria-pressed="true">개발 서버 시작</button>
           <button type="button" data-key="prod" aria-pressed="false">배포 빌드</button>
         </div>
-        <button type="button" class="craft-action-btn" data-run>동시 실행</button>
+        <button type="button" class="craft-action-btn" data-run>측정 결과 재생</button>
       </div>
       <div class="race-rows">
         <div class="race-row">
@@ -81,7 +81,7 @@ function mountBuild(root) {
 
     const totalMs = 1800;
     const start = performance.now();
-    note.textContent = `${s.label} 비교 실행 중…`;
+    note.textContent = `${s.label} 비교 재생 중…`;
 
     function frame(now) {
       const p = Math.min(1, (now - start) / totalMs);

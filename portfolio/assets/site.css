@@ -284,7 +284,7 @@ button { cursor: pointer; }
   font-weight: var(--weight-medium);
   letter-spacing: .01em;
 }
-.section-link, .text-link {
+.section-link {
   color: var(--muted);
   font-size: var(--text-meta);
   font-weight: var(--weight-medium);
@@ -293,7 +293,7 @@ button { cursor: pointer; }
   text-underline-offset: 4px;
   transition: color .15s ease, text-decoration-color .15s ease;
 }
-.section-link:hover, .text-link:hover {
+.section-link:hover {
   color: var(--text);
   text-decoration-color: var(--text);
 }
@@ -351,26 +351,19 @@ button { cursor: pointer; }
 }
 .muted-note { color: var(--muted); font-size: var(--text-meta); }
 
-/* Approach & Stack */
-.plain-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 20px;
-}
-.plain-item strong {
-  display: block;
-  font-size: var(--text-body);
-  font-weight: var(--weight-medium);
-  letter-spacing: -.01em;
-}
-.plain-item p {
-  margin-top: 3px;
+.career {
+  margin-bottom: 16px;
   color: var(--muted);
   font-size: var(--text-meta);
-  line-height: 1.65;
 }
+.career h3 {
+  color: var(--text);
+  font-size: var(--text-body);
+  margin-bottom: 4px;
+}
+.career .intro-text { margin-top: 12px; }
 
+/* Stack */
 .stack-rows {
   display: grid;
   border-top: 1px solid var(--line);

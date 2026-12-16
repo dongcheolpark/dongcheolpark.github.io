@@ -14,7 +14,7 @@ function mountSync(root) {
   const scenarios = {
     before: {
       connector: '✕ 서비스별 개별 인증 로직 · 도메인 분리',
-      storageLabel: '저장소 · 규칙 상태 (불일치)',
+      storageLabel: '서비스별 인증 정보',
       login: {
         live: '인증됨',
         vod: '미인증 (재로그인 필요)',
@@ -25,7 +25,7 @@ function mountSync(root) {
         live: '만료 처리 · 로그아웃',
         vod: '이전 상태 유지 (인증 오류 위험)',
         storage: '만료 대응 규칙이 서비스마다 다름',
-        note: '한쪽에서 토큰이 만료됐지만 다른 서비스는 만료 처리를 누락해 인증 오류가 생긴다.',
+        note: '만료 처리 규칙이 다르면 다른 서비스에서 이전 인증 상태를 유지할 수 있다.',
       },
       update: {
         live: '신규 토큰 저장',
@@ -45,7 +45,7 @@ function mountSync(root) {
       storageLabel: '상위 도메인 인증 쿠키 (동기화)',
       login: {
         live: '인증됨',
-        vod: '인증됨 (자동 동기화)',
+        vod: '공유 쿠키로 인증',
         storage: '상위 도메인 쿠키에 인증 상태 저장',
         note: '어느 서비스에서 로그인하더라도 상위 도메인 쿠키를 통해 두 서비스가 같은 인증 상태를 공유한다.',
       },
@@ -65,7 +65,7 @@ function mountSync(root) {
         live: '로그아웃',
         vod: '로그아웃',
         storage: '상위 도메인 인증 쿠키 제거',
-        note: '공통 로그아웃 규칙으로 상위 도메인 쿠키를 정리해 두 서비스가 동시에 로그아웃된다.',
+        note: '공통 로그아웃 규칙으로 상위 도메인 쿠키를 정리해 다른 서비스의 다음 요청에도 이전 인증 정보가 실리지 않는다.',
       },
     },
   };
@@ -74,8 +74,8 @@ function mountSync(root) {
     <div class="craft-fig">
       <div class="craft-controls craft-controls-split">
         <div class="seg-group" role="group" aria-label="인증 구조 선택" data-mode-group>
-          <button type="button" data-mode="before" aria-pressed="true">변경 전 · 개별 구현</button>
-          <button type="button" data-mode="after" aria-pressed="false">변경 후 · 공통 패키지</button>
+          <button type="button" data-mode="before" aria-pressed="true">개별 구현 예시</button>
+          <button type="button" data-mode="after" aria-pressed="false">공통 패키지</button>
         </div>
         <div class="seg-group" role="group" aria-label="실시간 수업에서 발생한 인증 이벤트" data-event-group>
           ${events
@@ -128,7 +128,7 @@ function mountSync(root) {
     root.querySelector('[data-val="note"]').textContent = current.note;
     connector.textContent = group.connector;
     storageLabel.textContent = group.storageLabel;
-    vodKicker.textContent = isBefore ? '동영상 강의 · 상태 불일치' : '동영상 강의 · 동기화됨';
+    vodKicker.textContent = '동영상 강의 · 다음 요청';
 
     vodBox.classList.toggle('is-mismatch', isBefore);
     vodBox.classList.toggle('is-active', !isBefore);

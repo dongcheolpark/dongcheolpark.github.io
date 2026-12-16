@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { cases, loadBlogPosts, profile } from '../content/index.mjs';
+import { cases, loadBlogPosts } from '../content/index.mjs';
 import { islandEntries } from '../islands/registry.mjs';
 
 describe('portfolio content integrity', () => {
@@ -28,19 +28,13 @@ describe('portfolio content integrity', () => {
     }
   });
 
-  test('사례와 원칙이 참조하는 블로그 글 slug는 실제 blog/posts/*.mdx에 존재한다', async () => {
+  test('사례가 참조하는 블로그 글 slug는 실제 blog/posts/*.mdx에 존재한다', async () => {
     const { posts, postsBySlug } = await loadBlogPosts();
     expect(posts.length).toBeGreaterThan(0);
 
     for (const item of cases) {
       for (const slug of item.relatedPosts ?? []) {
         expect(postsBySlug.has(slug)).toBe(true);
-      }
-    }
-
-    for (const principle of profile.principles) {
-      if (principle.relatedPost) {
-        expect(postsBySlug.has(principle.relatedPost)).toBe(true);
       }
     }
   });

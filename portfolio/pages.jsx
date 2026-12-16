@@ -114,9 +114,9 @@ function FloatingDock({ profile, path, craftScript }) {
         <a
           className="dock-item"
           href="/#work"
-          aria-label="프로젝트"
+          aria-label="경력과 프로젝트"
           aria-current={isWork ? 'page' : undefined}
-          data-tooltip="프로젝트"
+          data-tooltip="경력과 프로젝트"
         >
           <DockIcon name="work" />
         </a>
@@ -245,15 +245,37 @@ function TickToc({ items }) {
   );
 }
 
+function CaseList({ items }) {
+  return (
+    <div className="index-list" data-spring-list="">
+      {items.map((item) => (
+        <a key={item.id} className="index-row" href={`/work/${item.id}/`}>
+          <div className="index-main">
+            <span
+              className="index-title"
+              style={{ viewTransitionName: `case-title-${item.id}` }}
+            >
+              {item.title}
+            </span>
+            <span className="index-sub">{item.result}</span>
+          </div>
+          <span className="index-meta">
+            {item.period}
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function HomePage({ profile, cases, posts, stylesheet, loaderScript, islandScripts }) {
-  const postsBySlug = new Map(posts.map((post) => [post.slug, post]));
   const craftScript = islandScripts?.['craft-motion'] ?? null;
   const tocItems = [
-    { id: 'intro', label: '소개' },
-    { id: 'work', label: '프로젝트' },
-    { id: 'writing', label: '글' },
-    { id: 'approach', label: '일하는 방식' },
+    { id: 'intro', label: '자기소개' },
+    { id: 'work', label: '경력' },
+    { id: 'projects', label: '프로젝트' },
     { id: 'stack', label: '기술 스택' },
+    { id: 'writing', label: '글' },
   ];
 
   return (
@@ -276,33 +298,38 @@ export function HomePage({ profile, cases, posts, stylesheet, loaderScript, isla
           <p className="intro-text">{profile.intro}</p>
         </header>
 
-        <section
-          className="section reveal"
-          style={{ '--delay': '90ms' }}
-          id="work"
-          aria-labelledby="work-title"
-        >
+        <section className="section reveal" style={{ '--delay': '90ms' }} id="work" aria-labelledby="work-title">
           <div className="section-head">
-            <h2 id="work-title">프로젝트</h2>
+            <h2 id="work-title">경력</h2>
           </div>
-          <div className="index-list" data-spring-list="">
-            {cases.map((item) => (
-              <a key={item.id} className="index-row" href={`/work/${item.id}/`}>
-                <div className="index-main">
-                  <span
-                    className="index-title"
-                    style={{ viewTransitionName: `case-title-${item.id}` }}
-                  >
-                    {item.title}
-                  </span>
-                  <span className="index-sub">{item.result}</span>
-                </div>
-                <span className="index-meta">
-                  {item.kind === 'side' ? `사이드 · ${item.period}` : item.period}
-                </span>
-              </a>
+          <div className="career">
+            <h3>{profile.career.company}</h3>
+            <p>{profile.career.role} · {profile.career.period}</p>
+            <p>{profile.career.summary}</p>
+            <p className="intro-text">{profile.career.description}</p>
+          </div>
+          <CaseList items={cases.filter((item) => item.kind !== 'side')} />
+        </section>
+
+        <section className="section" id="projects" aria-labelledby="projects-title">
+          <div className="section-head">
+            <h2 id="projects-title">프로젝트</h2>
+          </div>
+          <CaseList items={cases.filter((item) => item.kind === 'side')} />
+        </section>
+
+        <section id="stack" className="section deferred-section" aria-labelledby="stack-title">
+          <div className="section-head">
+            <h2 id="stack-title">기술 스택</h2>
+          </div>
+          <dl className="stack-rows">
+            {profile.stack.map((group) => (
+              <div key={group.group} className="stack-row">
+                <dt>{group.group}</dt>
+                <dd>{group.items.join(' · ')}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
 
         <section
@@ -333,52 +360,6 @@ export function HomePage({ profile, cases, posts, stylesheet, loaderScript, isla
           )}
         </section>
 
-        <section
-          className="section deferred-section"
-          id="approach"
-          aria-labelledby="approach-title"
-        >
-          <div className="section-head">
-            <h2 id="approach-title">일하는 방식</h2>
-          </div>
-          <ul className="plain-list">
-            {profile.principles.map((principle) => {
-              const linkedPost = principle.relatedPost
-                ? postsBySlug.get(principle.relatedPost)
-                : null;
-              return (
-                <li key={principle.title} className="plain-item">
-                  <strong>{principle.title}</strong>
-                  <p>
-                    {principle.description}
-                    {linkedPost && (
-                      <>
-                        {' '}
-                        <a className="text-link" href={linkedPost.url}>
-                          {linkedPost.title} <Arrow />
-                        </a>
-                      </>
-                    )}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section id="stack" className="section deferred-section" aria-labelledby="stack-title">
-          <div className="section-head">
-            <h2 id="stack-title">기술 스택</h2>
-          </div>
-          <dl className="stack-rows">
-            {profile.stack.map((group) => (
-              <div key={group.group} className="stack-row">
-                <dt>{group.group}</dt>
-                <dd>{group.items.join(' · ')}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
       </div>
     </Layout>
   );

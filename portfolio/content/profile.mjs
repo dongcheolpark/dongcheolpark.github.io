@@ -1,49 +1,36 @@
 export const profile = {
   origin: 'https://dongcheolpark.github.io',
   name: '박동철',
-  role: '소프트웨어 엔지니어',
-  title: '박동철 | 소프트웨어 엔지니어',
+  role: 'Frontend Developer',
+  title: '박동철 | Frontend Developer',
   description:
-    '에듀테크 서비스에서 TypeScript·React와 Ruby on Rails로 제품을 개발·운영한 소프트웨어 엔지니어 박동철의 포트폴리오. 상태 모델링, 인증·라우팅 통합, DB·스토리지 병목 개선, 개발 환경 구축 사례를 정리했다.',
+    '프론트엔드 개발자 박동철의 포트폴리오. 온라인 교육 서비스의 마이페이지 설계, 수업 피드백 폼, 인증 통합, 테스트와 빌드 환경 개선, 결제 내역 조회 최적화 사례를 소개합니다.',
   intro:
-    '약 2년간 8인 개발팀에서 유료 고객이 400명에서 1,100명으로 성장한 온라인 교육 서비스를 TypeScript·React와 Ruby on Rails로 개발·운영했다. 2년차부터 요청 부서와 직접 소통하며 요구사항을 구체화하고 설계·구현·배포·후속 개선까지 독립적으로 수행했다. 이력서에 압축한 의사결정의 배경, 검토한 대안, 구현 경계를 사례별로 정리했다.',
+    '마이페이지를 개발하기 위해 CS팀을 찾아갔고, 결제 화면의 지연을 해결하기 위해 데이터베이스 구조를 바꿨습니다. 구현해야 할 기능보다 해결해야 할 문제를 기준으로 일합니다.',
+  career: {
+    company: '주식회사 프라이빗노트',
+    role: '소프트웨어 엔지니어 · 정규직',
+    period: '2023.01 ~ 2025.02',
+    summary: '개발팀 8명 · 반기 평가 3회 연속 최상위 등급',
+    description: '인당 월 30만 원 이상 결제하는 유료 고객 700~1,000명 규모의 온라인 교육 서비스에서 실시간 수업·동영상 강의·문제풀이 웹 프론트엔드와 내부 운영 도구의 개발·운영을 맡았습니다.',
+  },
   links: {
     email: 'mailto:dongcheolpark02@gmail.com',
     github: 'https://github.com/dongcheolpark',
     linkedin: 'https://www.linkedin.com/in/%EB%8F%99%EC%B2%A0-%EB%B0%95-51a99829a/',
   },
-  principles: [
-    {
-      title: '복잡한 요구사항을 간단한 구조로 설계',
-      description:
-        '표면적인 요청보다 목적과 현장의 운영 흐름을 먼저 확인하고, 비즈니스 규칙과 UI 렌더링 책임을 분리해 변경 범위를 좁힌다.',
-      relatedPost: 'functional_thinking',
-    },
-    {
-      title: '서비스의 기술적 병목과 비효율 해소',
-      description:
-        '역할에 경계를 두지 않고 필요한 문제라면 백엔드·DB·스토리지까지 직접 파고들어 정합성과 복구 경로를 지키며 해결한다.',
-      relatedPost: 'good_code',
-    },
-    {
-      title: '팀이 더 빠르고 안전하게 개발할 수 있는 환경 구축',
-      description:
-        '운영 중인 코드베이스의 빌드 피드백 루프를 단축하고, 회귀 영향도가 높은 핵심 로직에 검증을 집중해 변경 비용을 낮춘다.',
-      relatedPost: 'procedural_programming',
-    },
-  ],
   stack: [
     {
       group: '프론트엔드',
-      items: ['TypeScript', 'React', 'Redux', 'TanStack Query'],
-    },
-    {
-      group: '백엔드 · 데이터',
-      items: ['Ruby', 'Ruby on Rails', 'MySQL'],
+      items: ['TypeScript', 'React', 'TanStack Query', 'Redux', 'React Admin', 'Remix'],
     },
     {
       group: '빌드 · CI/CD · 테스트',
-      items: ['Webpack', 'Vite', 'GitHub Actions', 'RSpec', 'Vitest'],
+      items: ['Vite', 'Webpack', 'Vitest', 'React Testing Library', 'GitHub Actions', 'Docker Compose'],
+    },
+    {
+      group: '백엔드 · 데이터',
+      items: ['Ruby', 'Ruby on Rails', 'RSpec', 'MySQL', 'PostgreSQL', 'Prisma'],
     },
   ],
 };

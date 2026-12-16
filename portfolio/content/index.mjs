@@ -3,13 +3,15 @@ import { basename, join } from 'node:path';
 import { authCase } from './cases/auth.mjs';
 import { feedbackCase } from './cases/feedback.mjs';
 import { frontendCase } from './cases/frontend.mjs';
+import { mypageCase } from './cases/mypage.mjs';
+import { testingCase } from './cases/testing.mjs';
 import { operationsCase } from './cases/operations.mjs';
 import { sonnetCase } from './cases/sonnet.mjs';
 import { profile } from './profile.mjs';
 
 export { profile };
 
-export const cases = [feedbackCase, authCase, operationsCase, frontendCase, sonnetCase];
+export const cases = [mypageCase, feedbackCase, authCase, testingCase, frontendCase, operationsCase, sonnetCase];
 
 function parseFrontmatter(source) {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
