@@ -4,7 +4,8 @@ import remarkGfm from 'remark-gfm';
 import rehypePrettyCode from 'rehype-pretty-code';
 
 const rehypeOptions = {
-  keepBackground: true,
+  theme: 'github-light',
+  keepBackground: false,
 };
 
 export const Post = defineDocumentType(() => ({

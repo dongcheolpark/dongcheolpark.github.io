@@ -1,3 +1,4 @@
+import { SiteFrame, SiteFont, TickToc, PostRow } from '@site/design';
 import { highlightCodeLines, parseInlineCode } from './domain/highlight.mjs';
 
 const speculationRules = JSON.stringify({
@@ -28,135 +29,6 @@ function RichText({ text }) {
   );
 }
 
-function DockIcon({ name }) {
-  const props = {
-    width: 18,
-    height: 18,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.75,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    'aria-hidden': 'true',
-  };
-  switch (name) {
-    case 'home':
-      return (
-        <svg {...props}>
-          <path d="M3 10.5 12 3l9 7.5" />
-          <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
-        </svg>
-      );
-    case 'work':
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <path d="M3 10h18" />
-          <path d="M9 10v10" />
-        </svg>
-      );
-    case 'blog':
-      return (
-        <svg {...props}>
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-        </svg>
-      );
-    case 'github':
-      return (
-        <svg {...props}>
-          <path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
-        </svg>
-      );
-    case 'email':
-      return (
-        <svg {...props}>
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 7 9 6 9-6" />
-        </svg>
-      );
-    case 'linkedin':
-      return (
-        <svg {...props}>
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-          <rect x="2" y="9" width="4" height="12" />
-          <circle cx="4" cy="4" r="2" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-}
-
-function FloatingDock({ profile, path, craftScript }) {
-  const isHome = path === '/';
-  const isWork = path.startsWith('/work/');
-
-  return (
-    <nav
-      className="dock-wrap"
-      aria-label="빠른 탐색"
-      data-island="craft-motion"
-      data-island-src={craftScript}
-      data-island-state="idle"
-    >
-      <div className="dock" data-spring-dock="">
-        <a
-          className="dock-item"
-          href="/"
-          aria-label="홈"
-          aria-current={isHome ? 'page' : undefined}
-          data-tooltip="홈"
-        >
-          <DockIcon name="home" />
-        </a>
-        <a
-          className="dock-item"
-          href="/#work"
-          aria-label="경력과 프로젝트"
-          aria-current={isWork ? 'page' : undefined}
-          data-tooltip="경력과 프로젝트"
-        >
-          <DockIcon name="work" />
-        </a>
-        <a className="dock-item" href="/blog/" aria-label="블로그" data-tooltip="블로그">
-          <DockIcon name="blog" />
-        </a>
-        <span className="dock-sep" aria-hidden="true" />
-        <a
-          className="dock-item"
-          href={profile.links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          data-tooltip="GitHub"
-        >
-          <DockIcon name="github" />
-        </a>
-        <a
-          className="dock-item"
-          href={profile.links.email}
-          aria-label="이메일"
-          data-tooltip="이메일"
-        >
-          <DockIcon name="email" />
-        </a>
-        <a
-          className="dock-item"
-          href={profile.links.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          data-tooltip="LinkedIn"
-        >
-          <DockIcon name="linkedin" />
-        </a>
-      </div>
-    </nav>
-  );
-}
-
 function Layout({
   profile,
   title,
@@ -176,11 +48,7 @@ function Layout({
         <meta name="theme-color" content="#ffffff" />
         <title>{title}</title>
         <link rel="canonical" href={profile.origin + path} />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
-        />
+        <SiteFont />
         <link rel="stylesheet" href={stylesheet} />
         <script
           type="speculationrules"
@@ -188,60 +56,12 @@ function Layout({
         />
       </head>
       <body>
-        <a className="skip" href="#main">
-          본문으로 건너뛰기
-        </a>
-        <div className="page-fade-top" aria-hidden="true" />
-        <main id="main">{children}</main>
-        <footer className="wrap footer">
-          <span>{profile.name}</span>
-          <div>
-            <a href={profile.links.email}>이메일</a>
-            <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a href="/blog/">블로그</a>
-          </div>
-        </footer>
-        {craftScript && <FloatingDock profile={profile} path={path} craftScript={craftScript} />}
+        <SiteFrame profile={profile} path={path} craftScript={craftScript}>
+          {children}
+        </SiteFrame>
         {loaderScript && <script type="module" src={loaderScript} />}
       </body>
     </html>
-  );
-}
-
-function TickToc({ items }) {
-  if (!items || items.length === 0) return null;
-  const subTickCount = 3;
-
-  return (
-    <nav className="tick-toc" aria-label="페이지 목차" data-tick-toc="">
-      <div className="tick-toc-list">
-        {items.map((item, idx) => (
-          <div key={item.id} className="tick-toc-group">
-            <a
-              className="tick-toc-item"
-              href={`#${item.id}`}
-              data-toc-target={item.id}
-              aria-current={idx === 0 ? 'true' : undefined}
-            >
-              <span className="tick-toc-label">{item.label}</span>
-              <span className="tick-toc-line is-major" data-toc-line="" aria-hidden="true" />
-            </a>
-            {idx < items.length - 1 &&
-              Array.from({ length: subTickCount }, (_, subIdx) => (
-                <span
-                  key={subIdx}
-                  className="tick-toc-sub"
-                  aria-hidden="true"
-                >
-                  <span className="tick-toc-line" data-toc-line="" />
-                </span>
-              ))}
-          </div>
-        ))}
-      </div>
-    </nav>
   );
 }
 
@@ -290,7 +110,7 @@ export function HomePage({ profile, cases, posts, stylesheet, loaderScript, isla
     >
       <TickToc items={tocItems} />
       <div className="wrap home">
-        <header id="intro" className="intro-block reveal" style={{ '--delay': '0ms' }}>
+        <header id="intro" className="intro-block reveal">
           <div className="identity">
             <h1>{profile.name}</h1>
             <p className="role">{profile.role}</p>
@@ -298,7 +118,7 @@ export function HomePage({ profile, cases, posts, stylesheet, loaderScript, isla
           <p className="intro-text">{profile.intro}</p>
         </header>
 
-        <section className="section reveal" style={{ '--delay': '90ms' }} id="work" aria-labelledby="work-title">
+        <section className="section reveal" id="work" aria-labelledby="work-title">
           <div className="section-head">
             <h2 id="work-title">경력</h2>
           </div>
@@ -347,19 +167,13 @@ export function HomePage({ profile, cases, posts, stylesheet, loaderScript, isla
           {posts.length > 0 ? (
             <div className="index-list" data-spring-list="">
               {posts.slice(0, 5).map((post) => (
-                <a key={post.slug} className="index-row compact" href={post.url}>
-                  <span className="index-title">{post.title}</span>
-                  <time className="index-meta" dateTime={post.date}>
-                    {post.date}
-                  </time>
-                </a>
+                <PostRow key={post.slug} post={post} compact />
               ))}
             </div>
           ) : (
             <p className="muted-note">등록된 글이 없습니다.</p>
           )}
         </section>
-
       </div>
     </Layout>
   );
@@ -559,11 +373,11 @@ export function CasePage({
     >
       <TickToc items={tocItems} />
       <article className="wrap detail">
-        <a className="back reveal" style={{ '--delay': '0ms' }} href="/">
+        <a className="back reveal" href="/">
           <Arrow>←</Arrow> 돌아가기
         </a>
 
-        <header id="overview" className="detail-header reveal" style={{ '--delay': '40ms' }}>
+        <header id="overview" className="detail-header reveal">
           <p className="detail-domain">{item.domain}</p>
           <h1 style={{ viewTransitionName: `case-title-${item.id}` }}>{item.title}</h1>
           <div className="article-meta">
@@ -588,7 +402,7 @@ export function CasePage({
         </header>
 
         {item.metrics?.length > 0 && (
-          <dl className="detail-specs reveal" style={{ '--delay': '90ms' }} aria-label="사례 요약">
+          <dl className="detail-specs reveal" aria-label="사례 요약">
             {item.metrics.map((metric) => (
               <div key={metric.label}>
                 <dt>{metric.label}</dt>
@@ -598,7 +412,7 @@ export function CasePage({
           </dl>
         )}
 
-        <div className="article-lead reveal" style={{ '--delay': '130ms' }}>
+        <div className="article-lead reveal">
           {item.lead.map((paragraph) => (
             <p key={paragraph}>
               <RichText text={paragraph} />

@@ -1,4 +1,4 @@
-import { attachSpringSegment, isReducedMotion } from '../domain/spring.mjs';
+import { attachSpringSegment, isReducedMotion } from '@site/design/spring';
 
 function mountBuild(root) {
   const scenarios = {

@@ -206,6 +206,11 @@ try {
     })
   );
   watchers.push(
+    watch(join(rootDir, 'packages/design'), { recursive: true }, (_, filename) => {
+      if (filename && !filename.startsWith('node_modules/')) scheduleRebuild('design/' + filename);
+    })
+  );
+  watchers.push(
     watch(blogPostsDir, { recursive: true }, (_event, filename) => {
       if (!filename || !filename.endsWith('.mdx')) return;
       scheduleRebuild(`blog/posts/${filename}`);

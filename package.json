@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "blog",
-    "portfolio"
+    "portfolio",
+    "packages/design"
   ],
   "scripts": {
     "dev": "bun scripts/dev.mjs",

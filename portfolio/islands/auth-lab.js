@@ -1,4 +1,4 @@
-import { attachSpringSegment } from '../domain/spring.mjs';
+import { attachSpringSegment } from '@site/design/spring';
 
 function mountSync(root) {
   let mode = 'before';

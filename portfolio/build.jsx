@@ -21,7 +21,10 @@ await rm(output, { recursive: true, force: true });
 await mkdir(assets, { recursive: true });
 
 // 1. 해시된 CSS 출력 (장기 캐싱)
-const cssSource = await readFile(new URL('./assets/site.css', import.meta.url));
+const cssSource = Buffer.concat(await Promise.all([
+  readFile(import.meta.resolveSync('@site/design/site.css')),
+  readFile(new URL('./assets/site.css', import.meta.url)),
+]));
 const cssHash = createHash('sha256').update(cssSource).digest('hex').slice(0, 8);
 const cssFileName = `site-${cssHash}.css`;
 await writeFile(join(assets, cssFileName), cssSource);

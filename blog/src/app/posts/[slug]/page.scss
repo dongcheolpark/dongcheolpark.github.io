@@ -1,3 +1,39 @@
-.headerBox {
-  border-bottom: 0.5px solid #e6e6e6;
+.post-body {
+  overflow-wrap: anywhere;
+
+  h2 { margin-top: 44px; }
+  h3, h4 {
+    margin: 28px 0 10px;
+    font-size: var(--text-body);
+    font-weight: var(--weight-bold);
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+    &:hover { text-decoration-color: currentColor; }
+  }
+
+  blockquote {
+    margin: 20px 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--line-strong);
+    color: var(--muted);
+  }
+
+  ul, ol { margin-block: 14px; padding-left: 22px; }
+  li + li { margin-top: 6px; }
+  img { display: block; max-width: 100%; height: auto; margin: 24px auto; }
+  pre, table {
+    display: block;
+    overflow-x: auto;
+    margin-block: 22px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  pre { padding-inline: 16px; }
+  th, td { padding: 8px 12px; text-align: left; }
+  th { background: var(--surface); }
+  hr { margin-block: 32px; border: 0; border-top: 1px solid var(--line); }
 }

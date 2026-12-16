@@ -1,5 +1,4 @@
 import './page.scss';
-import { format, parseISO } from 'date-fns';
 import { allPosts } from 'contentlayer/generated';
 import { getMDXComponent } from 'next-contentlayer/hooks';
 import readingTime from 'reading-time';
@@ -22,51 +21,37 @@ const PostLayout = ({ params }: { params: { slug: string } }) => {
   const Content = getMDXComponent(post.body.code);
 
   return (
-    <article className="prose py-8 mb-8 mx-auto">
-      <div className="headerBox mb-8 text-center">
-        <div className="flex items-center justify-center gap-1 text-xs mb-1">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            width="14"
-            height="14"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
-            ></path>
-          </svg>
-          <time dateTime={post.date} className="text-xs text-gray-600">
-            {format(parseISO(post.date), 'LLLL d, yyyy')}
-          </time>
-          <div className="flex items-center gap-1 text-xs">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="currentColor"
-              width="14"
-              height="14"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
-              ></path>
-            </svg>
-            <span>{readingTime(post.body.raw).minutes.toFixed(1)}분</span>
-          </div>
+    <article className="wrap detail">
+      <a className="back reveal" href="/blog/">
+        ← 전체 글
+      </a>
+      <header className="detail-header reveal">
+        <p className="detail-domain">블로그</p>
+        <h1
+          style={
+            {
+              viewTransitionName: `post-title-${params.slug}`,
+            } as React.CSSProperties
+          }
+        >
+          {post.title}
+        </h1>
+        <div className="article-meta">
+          <span>박동철</span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={post.date}>{post.date.slice(0, 10)}</time>
+          <span aria-hidden="true">·</span>
+          <span>
+            읽는 시간 {readingTime(post.body.raw).minutes.toFixed(1)}분
+          </span>
         </div>
-        <h1>{post.title}</h1>
+      </header>
+      <div className="post-body article-lead reveal">
+        <Content />
       </div>
-      <Content />
-      <hr />
-      <Comment />
+      <div className="section">
+        <Comment />
+      </div>
     </article>
   );
 };

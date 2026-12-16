@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 
 export const islandEntries = {
-  'craft-motion': join(import.meta.dir, 'craft-motion.js'),
+  'craft-motion': import.meta.resolveSync('@site/design/motion'),
   'auth-lab': join(import.meta.dir, 'auth-lab.js'),
   'operations-lab': join(import.meta.dir, 'operations-lab.js'),
   'frontend-lab': join(import.meta.dir, 'frontend-lab.js'),

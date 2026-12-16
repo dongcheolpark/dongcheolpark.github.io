@@ -1,7 +1,9 @@
-import './styles/global.scss';
-import './styles/_global.css';
-import './layout.scss';
+import '@site/design/site.css';
+import { SiteFont, SiteFrame } from '@site/design';
 import type { Metadata } from 'next';
+import { profile } from '../../../portfolio/content/profile.mjs';
+import Motion from './Motion';
+
 export const metadata: Metadata = {
   title: "dongcheolpark's blog",
   description: '박동철의 기술 블로그',
@@ -14,19 +16,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
+      <head>
+        <SiteFont />
+      </head>
       <body>
-        <header className="mainNav">
-          <div className="innerWrapper">
-            <a className="logo" href="/blog/">Blog</a>
-            <nav aria-label="주 메뉴">
-              <a href="/">포트폴리오</a>
-              <a href="https://github.com/dongcheolpark" target="_blank" rel="noopener noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-            </nav>
-          </div>
-        </header>
-        <div className="px-5 sm:px-8">{children}</div>
+        <SiteFrame profile={profile} path="/blog/">
+          {children}
+        </SiteFrame>
+        <Motion />
       </body>
     </html>
   );

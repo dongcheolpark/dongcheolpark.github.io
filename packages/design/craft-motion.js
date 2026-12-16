@@ -1,4 +1,4 @@
-import { isReducedMotion, stepSpring } from '../domain/spring.mjs';
+import { isReducedMotion, stepSpring } from './spring.mjs';
 
 // 1. Floating Spring Dock (macOS / rauno.me style distance magnification)
 function initDock(dock) {
